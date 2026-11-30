@@ -1006,6 +1006,7 @@
     var list = $('test-list');
     list.textContent = '';
     var items = testItems();
+    $('day-summary').textContent = '★ 체크 문장 테스트 · ' + items.length + '문장';
     $('test-count').textContent = items.length + '문장';
     $('test-shuffle').disabled = !items.length;
     $('test-empty').hidden = !!items.length;
