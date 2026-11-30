@@ -19,6 +19,7 @@
     currentId: '',
     doc: { app: 'my-english', version: 1, updatedAt: '', answers: {}, done: {}, stickers: {} },
     reveal: {},          /* 세션 동안만: 어떤 문항의 정답을 펼쳤는지 */
+    hints: {},           /* 세션 동안만: 어떤 문항의 영어 힌트를 펼쳤는지 */
     patternOpen: false,  /* STEP 1 확장 설명(2~4단계)을 펼쳐 두었는지 */
     view: 'calendar',    /* 'calendar' | 'day' */
     calYear: 0,          /* 달력에 보이는 달 */
@@ -581,6 +582,9 @@
     var card = el('article', 'q-card');
     card.dataset.key = key;
 
+    var hintSeq = (buildQuestion._seq = (buildQuestion._seq || 0) + 1);
+    var hintBoxId = 'q-hint-' + hintSeq;
+
     var head = el('div', 'q-head');
     var no = el('span', 'q-no', isWriting ? String(q.no) : (q.no || ''));
     if (!isWriting && String(q.no || '').length > 3) no.classList.add('wide');
@@ -597,7 +601,15 @@
       card.appendChild(row);
     }
 
+    /* 영어 힌트와 포인트는 기본으로 접어 두고 `힌트 보기`로 펼쳐요.
+       처음 화면에는 우리말 문장·어순 덩어리·입력칸만 보입니다. */
+    var hintBox = el('div', 'q-hintbox');
+    hintBox.id = hintBoxId;
+    hintBox.hidden = true;
+    var hasHint = false;
+
     if (q.hints && q.hints.length) {
+      hasHint = true;
       var hints = el('div', 'q-hints');
       q.hints.forEach(function (h) {
         var line = el('p', 'q-hint');
@@ -605,21 +617,23 @@
         line.appendChild(rich(h.text || ''));
         hints.appendChild(line);
       });
-      card.appendChild(hints);
+      hintBox.appendChild(hints);
     } else if (q.hint) {
+      hasHint = true;
       var hints2 = el('div', 'q-hints');
       var line2 = el('p', 'q-hint');
       line2.appendChild(el('b', '', '힌트'));
       line2.appendChild(rich(q.hint));
       hints2.appendChild(line2);
-      card.appendChild(hints2);
+      hintBox.appendChild(hints2);
     }
 
     if (q.point) {
+      hasHint = true;
       var note = el('p', 'q-note');
       note.appendChild(el('b', '', '포인트 '));
       note.appendChild(rich(q.point));
-      card.appendChild(note);
+      hintBox.appendChild(note);
     }
 
     var input = document.createElement('textarea');
@@ -633,14 +647,29 @@
     card.appendChild(input);
 
     var foot = el('div', 'q-foot');
+    var btns = el('div', 'foot-btns');
+
+    var hintBtn = null;
+    if (hasHint) {
+      hintBtn = el('button', 'answer-btn hint-btn', '힌트 보기');
+      hintBtn.type = 'button';
+      hintBtn.setAttribute('aria-expanded', 'false');
+      hintBtn.setAttribute('aria-controls', hintBoxId);
+      btns.appendChild(hintBtn);
+    }
+
     var btn = el('button', 'answer-btn', '정답 확인');
     btn.type = 'button';
     btn.setAttribute('aria-expanded', 'false');
+    btns.appendChild(btn);
+    foot.appendChild(btns);
+
     var flag = el('span', 'save-flag', saved ? '저장됨' : '');
     if (saved) flag.classList.add('saved');
-    foot.appendChild(btn);
     foot.appendChild(flag);
     card.appendChild(foot);
+
+    card.appendChild(hintBox);
 
     var box = el('div', 'answer-box');
     box.hidden = true;
@@ -664,6 +693,22 @@
       cmp.className = 'cmp' + (same ? '' : ' diff');
       cmp.textContent = same ? '내 답안과 같아요 ✓' : '표현이 조금 달라요 · 뜻이 통하면 괜찮아요';
       void cmpText;
+    }
+
+    function setHints(open) {
+      if (!hintBtn) return;
+      state.hints[key] = !!open;
+      hintBox.hidden = !open;
+      hintBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      hintBtn.textContent = open ? '힌트 숨기기' : '힌트 보기';
+      card.classList.toggle('hint-open', !!open);
+    }
+
+    if (hintBtn) {
+      hintBtn.addEventListener('click', function () {
+        setHints(hintBox.hidden);
+      });
+      if (state.hints[key]) setHints(true);
     }
 
     function setReveal(open) {

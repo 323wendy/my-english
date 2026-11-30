@@ -913,6 +913,25 @@ textarea.answer-input { font-family: inherit; }
   gap: 8px;
   margin-top: 4px;
 }
+.foot-btns {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+/* 힌트·정답 버튼을 한 줄에 나란히 둬서 세로 길이가 늘지 않게 해요. */
+.q-hintbox {
+  margin-top: 5px;
+  padding: 6px 8px 7px;
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  background: #faf7fd;
+  animation: answer-in .18s ease;
+}
+.q-hintbox[hidden] { display: none; }
+.q-hintbox .q-hints { margin: 0; padding-left: 0; }
+.q-hintbox .q-note { margin: 5px 0 0; }
 
 .answer-btn {
   flex: none;
@@ -934,6 +953,14 @@ textarea.answer-input { font-family: inherit; }
 }
 .answer-btn::after { content: " ▾"; font-size: 9px; opacity: .7; }
 .answer-btn[aria-expanded="true"]::after { content: " ▴"; }
+
+/* 힌트 버튼은 정답 버튼과 같은 줄에서 조금 더 수수하게 */
+.hint-btn { color: #6d5d92; }
+.hint-btn[aria-expanded="true"] {
+  background: var(--surface-2);
+  border-color: var(--line);
+  color: var(--ink-2);
+}
 
 .save-flag {
   font-size: 9.8px;
