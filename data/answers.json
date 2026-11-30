@@ -1,7 +1,7 @@
 {
   "app": "my-english",
   "version": 1,
-  "updatedAt": "2026-11-30T04:47:57.307Z",
+  "updatedAt": "2026-11-30T06:08:58.882Z",
   "answers": {
     "day1-e1": {
       "text": "She reads books at the cafe every weekend to relieve stress",
@@ -14,8 +14,13 @@
     "day1-e3": {
       "text": "I drink coffee at the table every morning to wake up. No matter how I tired",
       "updatedAt": "2026-11-30T04:47:07.138Z"
+    },
+    "day1-w1": {
+      "text": "I came back at home",
+      "updatedAt": "2026-11-30T06:08:58.881Z"
     }
   },
   "done": {},
-  "stickers": {}
+  "stickers": {},
+  "reviewMarks": {}
 }
