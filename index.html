@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>나만의 영어 공부</title>
+<meta name="description" content="뼈대 문장에 덩어리를 붙여 영어 문장을 늘려 가는 나만의 영어 공부 노트. STEP 1·2를 직접 써 보고 정답과 비교해요.">
+<meta name="theme-color" content="#faf8fb">
+<meta name="color-scheme" content="light">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="영어 공부">
+<meta name="robots" content="noindex, nofollow">
+
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ===================== 헤더 ===================== -->
+  <header class="app-header">
+    <div class="header-top">
+      <div class="header-titles">
+        <p class="kicker">문민아 님의</p>
+        <h1>나만의 영어 공부</h1>
+        <p class="summary" id="day-summary">불러오는 중…</p>
+      </div>
+      <div class="head-actions">
+        <button type="button" class="icon-btn" id="btn-sync" aria-label="GitHub 동기화 설정" title="기기 간 동기화">
+          <span aria-hidden="true">☁️</span><i class="sync-dot" id="sync-dot" data-state="off" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav class="day-strip" id="day-strip" aria-label="Day 선택"></nav>
+
+    <div class="progress-card">
+      <div class="progress-head">
+        <span id="progress-label">아직 쓴 답안이 없어요</span>
+        <strong id="progress-pct">0%</strong>
+      </div>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="오늘 학습 진행률">
+        <i id="progress-bar"></i>
+      </div>
+    </div>
+
+    <div class="step-nav">
+      <a href="#step1" class="step-link">STEP 1 <span>뼈대 확장</span></a>
+      <a href="#step2" class="step-link">STEP 2 <span>10문장</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- STEP 1 -->
+    <section class="step" id="step1" aria-labelledby="step1-title">
+      <div class="step-head">
+        <span class="step-badge">STEP 1</span>
+        <h2 id="step1-title">뼈대 문장에서 확장 문장으로</h2>
+        <p class="step-sub" id="step1-sub">오늘의 뼈대 패턴을 한 덩어리씩 늘려 봐요.</p>
+      </div>
+
+      <article class="pattern-card" id="pattern-card" aria-label="오늘의 뼈대 패턴"></article>
+
+      <h3 class="list-title">직접 만들어 보기 <small>정답은 <b>정답 확인</b>을 눌러야 보여요</small></h3>
+      <div class="q-list" id="exercise-list"></div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="step" id="step2" aria-labelledby="step2-title">
+      <div class="step-head step-head-row">
+        <div>
+          <span class="step-badge">STEP 2</span>
+          <h2 id="step2-title">응용하여 쓰기 · 10문장</h2>
+          <p class="step-sub">어순 구조와 힌트만 보고 영어로 만들어 보세요.</p>
+        </div>
+        <button type="button" class="btn-soft" id="toggle-all-answers" aria-pressed="false">정답 모두 보기</button>
+      </div>
+
+      <div class="q-list" id="writing-list"></div>
+    </section>
+
+    <!-- 오늘 학습 완료 -->
+    <section class="finish-card" id="finish-card">
+      <div class="finish-text">
+        <strong>오늘 학습 완료</strong>
+        <p id="finish-sub">다 써 봤으면 체크해 두세요. Day 탭에 ✓ 표시가 남아요.</p>
+      </div>
+      <button type="button" class="btn-done" id="btn-done" aria-pressed="false">
+        <span class="done-icon" aria-hidden="true">✓</span><span id="btn-done-label">완료로 표시</span>
+      </button>
+    </section>
+
+    <footer class="app-foot">
+      <p id="foot-sync">이 기기에 자동 저장돼요. ☁️를 연결하면 폰과 PC에서 이어서 볼 수 있어요.</p>
+      <p class="foot-ver">나만의 영어 공부 · v1</p>
+    </footer>
+  </main>
+</div>
+
+<!-- ===================== GitHub 동기화 ===================== -->
+<div class="modal" id="sync-modal" hidden>
+  <div class="sheet full" role="dialog" aria-modal="true" aria-labelledby="sync-title">
+    <div class="sheet-head">
+      <h2 id="sync-title">☁️ 기기 간 동기화</h2>
+      <button type="button" class="icon-btn" id="sync-close" aria-label="닫기">×</button>
+    </div>
+    <div class="form-body">
+      <p class="sync-lead">폰과 PC에서 같은 답안을 함께 써요. 답을 쓰면 GitHub 저장소의 <b>data/answers.json</b>에 바로 저장돼요.</p>
+
+      <div class="sync-status" id="sync-status-card">
+        <span class="sync-dot big" id="sync-dot-big" data-state="off" aria-hidden="true"></span>
+        <div class="sync-status-text">
+          <strong id="sync-state-text">☁️ 동기화 미연결</strong>
+          <p id="sync-state-detail">이 기기에만 저장하고 있어요.</p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="sync-repo">저장소</label>
+        <input class="input" id="sync-repo" type="text" autocomplete="off" spellcheck="false" placeholder="아이디/저장소">
+      </div>
+
+      <div class="field">
+        <label for="sync-token">GitHub 토큰 (Personal access token)</label>
+        <input class="input" id="sync-token" type="password" autocomplete="off" spellcheck="false" placeholder="ghp_… 또는 github_pat_…">
+        <p class="field-hint"><a href="https://github.com/settings/tokens/new?description=my-english-sync&amp;scopes=repo" target="_blank" rel="noopener noreferrer">🔑 GitHub에서 토큰 만들기</a> — 권한은 <b>repo</b>만 체크하면 돼요.</p>
+        <p class="field-hint">토큰은 이 기기 브라우저에만 저장되고, 답안 파일이나 저장소에는 담기지 않아요.</p>
+      </div>
+
+      <p class="sync-msg" id="sync-msg" role="status" aria-live="polite"></p>
+
+      <details class="sync-help">
+        <summary>처음 한 번만 하면 돼요</summary>
+        <ol>
+          <li>GitHub에 <b>323wendy/my-english</b> 저장소를 만들어요(공개·비공개 모두 괜찮아요).</li>
+          <li>위 링크에서 토큰을 만들고 <b>repo</b> 권한을 체크해 복사해요.</li>
+          <li>폰과 PC에서 각각 이 화면에 토큰을 붙여 넣고 <b>연결 확인 및 지금 동기화</b>를 눌러요.</li>
+        </ol>
+        <p>두 기기에서 동시에 고치면, 문항별로 <b>나중에 고친 답</b>이 남아요. 답안은 지워지지 않고 합쳐져요.</p>
+      </details>
+    </div>
+    <div class="sheet-actions sync-actions">
+      <button type="button" class="btn-soft" id="sync-unlink" hidden>연결 해제</button>
+      <button type="button" class="btn-primary wide" id="sync-connect">연결 확인 및 지금 동기화</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="sync.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
