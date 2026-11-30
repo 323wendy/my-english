@@ -1304,7 +1304,12 @@ textarea.answer-input { font-family: inherit; }
   .app-header { padding-left: 22px; padding-right: 22px; }
   main { padding: 0 22px; }
   .day-strip { margin-left: -22px; margin-right: -22px; padding-left: 22px; padding-right: 22px; }
-  h1 { font-size: 29px; }
+  h1 { font-size: 24px; }
+  /* 넓은 화면에서는 달력 칸을 납작하게 */
+  .cal-cell { aspect-ratio: 1 / 0.66; }
+  .cal-num { font-size: 13px; }
+  .cal-tag { font-size: 9.5px; }
+  .cal-sticker { width: 24px; height: 24px; font-size: 16px; }
   .pattern-card { padding: 14px 16px 12px; }
   .q-card { transition: box-shadow .18s ease, transform .18s ease; }
   .q-card:hover { box-shadow: 0 4px 26px -14px rgba(70, 54, 86, .35); }
