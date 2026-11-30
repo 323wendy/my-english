@@ -1,7 +1,13 @@
 {
   "app": "my-english",
   "version": 1,
-  "updatedAt": "",
-  "answers": {},
-  "done": {}
+  "updatedAt": "2026-11-30T04:34:00.920Z",
+  "answers": {
+    "day1-e1": {
+      "text": "She raised books",
+      "updatedAt": "2026-11-30T04:34:00.920Z"
+    }
+  },
+  "done": {},
+  "stickers": {}
 }
