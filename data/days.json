@@ -130,46 +130,6 @@
           "parts": ["내 가족은 봐요", "영화를", "거실에서", "매주 일요일 저녁에"],
           "hint": "`watch a movie`, `in the living room`, `every Sunday evening` (가족은 단수 취급 → `watches`)",
           "answer": "My family watches a movie in the living room every Sunday evening."
-        },
-        {
-          "id": "day1-w6",
-          "no": 6,
-          "ko": "지난 주말에는 나에게 특별한 일이 아무것도 일어나지 않았어요.",
-          "parts": ["아무 일도 일어나지 않았어요", "나에게", "지난 주말에는"],
-          "hint": "`nothing special happened` — 부정 의미의 nothing을 주어로 (`happen` 과거형)",
-          "answer": "Nothing special happened to me last weekend."
-        },
-        {
-          "id": "day1-w7",
-          "no": 7,
-          "ko": "나는 첫차를 타려고 매일 아침 6시에 일어나요.",
-          "parts": ["나는 일어나요", "6시에", "매일 아침", "첫차를 타려고"],
-          "hint": "`wake up`, `at 6`, `every morning`, `to catch the first train`",
-          "answer": "I wake up at 6 every morning to catch the first train."
-        },
-        {
-          "id": "day1-w8",
-          "no": 8,
-          "ko": "그들은 금요일 밤마다 단골 식당에서 만나요.",
-          "parts": ["그들은 만나요", "그들의 단골 식당에서", "금요일 밤마다"],
-          "hint": "`meet`, `at their favorite restaurant`, `every Friday night`",
-          "answer": "They meet at their favorite restaurant every Friday night."
-        },
-        {
-          "id": "day1-w9",
-          "no": 9,
-          "ko": "내 딸은 방과 후에 방에서 피아노를 연습해요.",
-          "parts": ["내 딸은 연습해요", "피아노를", "그녀의 방에서", "방과 후에"],
-          "hint": "`practice the piano` (딸 → `practices`), `in her room`, `after school`",
-          "answer": "My daughter practices the piano in her room after school."
-        },
-        {
-          "id": "day1-w10",
-          "no": 10,
-          "ko": "우리는 기분을 전환하려고 가끔 바다 보러 드라이브를 가요.",
-          "parts": ["우리는 가끔 드라이브를 가요", "바다로", "기분을 전환하려고"],
-          "hint": "`sometimes go for a drive`, `to the beach`, `to refresh ourselves`",
-          "answer": "We sometimes go for a drive to the beach to refresh ourselves."
         }
       ]
     }

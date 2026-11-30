@@ -17,9 +17,13 @@
   var state = {
     days: [],
     currentId: '',
-    doc: { app: 'my-english', version: 1, updatedAt: '', answers: {}, done: {}, stickers: {} },
+    doc: { app: 'my-english', version: 1, updatedAt: '', answers: {}, done: {}, stickers: {}, reviewMarks: {} },
     reveal: {},          /* 세션 동안만: 어떤 문항의 정답을 펼쳤는지 */
     hints: {},           /* 세션 동안만: 어떤 문항의 영어 힌트를 펼쳤는지 */
+    testAnswers: {},     /* 세션 동안만: 체크 문장 테스트에 쓴 임시 답안 (저장 안 함) */
+    testReveal: {},      /* 세션 동안만: 테스트 화면에서 정답을 펼쳤는지 */
+    testHints: {},       /* 세션 동안만: 테스트 화면에서 힌트를 펼쳤는지 */
+    testOrder: null,     /* 테스트 화면 문항 순서 (섞기 결과) */
     patternOpen: false,  /* STEP 1 확장 설명(2~4단계)을 펼쳐 두었는지 */
     view: 'calendar',    /* 'calendar' | 'day' */
     calYear: 0,          /* 달력에 보이는 달 */
@@ -94,7 +98,8 @@
       updatedAt: (d && d.updatedAt) || '',
       answers: {},
       done: {},
-      stickers: {}
+      stickers: {},
+      reviewMarks: {}
     };
     var srcA = (d && d.answers) || {};
     Object.keys(srcA).forEach(function (k) {
@@ -121,6 +126,15 @@
         out.stickers[k] = { sticker: v.sticker, updatedAt: v.updatedAt || '' };
       } else if (typeof v === 'string') {
         out.stickers[k] = { sticker: v, updatedAt: '' };
+      }
+    });
+    var srcM = (d && (d.reviewMarks || d.bookmarks)) || {};
+    Object.keys(srcM).forEach(function (k) {
+      var v = srcM[k];
+      if (v && typeof v === 'object') {
+        out.reviewMarks[k] = { marked: !!v.marked, updatedAt: v.updatedAt || '' };
+      } else if (typeof v === 'boolean') {
+        out.reviewMarks[k] = { marked: v, updatedAt: '' };
       }
     });
     return out;
@@ -204,6 +218,41 @@
     scheduleSync();
   }
 
+  /* ---------- 복습 체크 (체크 문장 테스트에 모을 문항) ---------- */
+  function isMarked(qid) {
+    var rec = state.doc.reviewMarks[qid];
+    return !!(rec && rec.marked);
+  }
+
+  function setMark(qid, marked) {
+    /* 해제도 기록으로 남겨요. 그래야 다른 기기와 합칠 때도 해제가 이겨요. */
+    state.doc.reviewMarks[qid] = { marked: !!marked, updatedAt: nowISO() };
+    saveLocal();
+    scheduleSync();
+  }
+
+  /* 모든 Day의 체크한 문항을 { day, q } 목록으로 */
+  function markedItems() {
+    var out = [];
+    state.days.forEach(function (day) {
+      (day.exercises || []).forEach(function (q) {
+        if (isMarked(q.id)) out.push({ day: day, q: q });
+      });
+      (day.writing || []).forEach(function (q) {
+        if (isMarked(q.id)) out.push({ day: day, q: q });
+      });
+    });
+    return out;
+  }
+
+  function refreshMarkCounts() {
+    var n = markedItems().length;
+    var btn = $('cal-review-test');
+    var label = $('cal-review-test-label');
+    if (label) label.textContent = '★ 체크 문장 테스트 (' + n + '개)';
+    if (btn) btn.setAttribute('data-empty', n ? 'false' : 'true');
+  }
+
   /* ---------- 두 기록 합치기 (문항별로 나중에 고친 답) ---------- */
   function newer(a, b) {
     if (!a) return b;
@@ -225,6 +274,9 @@
     });
     Object.keys(remote.stickers).forEach(function (k) {
       merged.stickers[k] = newer(merged.stickers[k], remote.stickers[k]);
+    });
+    Object.keys(remote.reviewMarks).forEach(function (k) {
+      merged.reviewMarks[k] = newer(merged.reviewMarks[k], remote.reviewMarks[k]);
     });
     var tl = Date.parse(localDoc && localDoc.updatedAt || '') || 0;
     var tr = Date.parse(remote.updatedAt || '') || 0;
@@ -395,11 +447,14 @@
         $('cal-open-today-label').textContent = '오늘 학습 열기 · Day ' + todayDay.day;
       }
     }
+
+    refreshMarkCounts();
   }
 
   function showCalendar() {
     state.view = 'calendar';
     $('day-view').hidden = true;
+    $('test-view').hidden = true;
     $('cal-view').hidden = false;
     document.body.classList.remove('view-day');
     renderCalendar();
@@ -416,6 +471,7 @@
     saveUI();
     state.view = 'day';
     $('cal-view').hidden = true;
+    $('test-view').hidden = true;
     $('day-view').hidden = false;
     document.body.classList.add('view-day');
     renderDayStrip();
@@ -574,38 +630,8 @@
   }
 
   /* ---------- 문항 카드 ---------- */
-  function buildQuestion(day, q, kind) {
-    var key = q.id;
-    var saved = getAnswer(key);
-    var isWriting = kind === 'writing';
-
-    var card = el('article', 'q-card');
-    card.dataset.key = key;
-
-    var hintSeq = (buildQuestion._seq = (buildQuestion._seq || 0) + 1);
-    var hintBoxId = 'q-hint-' + hintSeq;
-
-    var head = el('div', 'q-head');
-    var no = el('span', 'q-no', isWriting ? String(q.no) : (q.no || ''));
-    if (!isWriting && String(q.no || '').length > 3) no.classList.add('wide');
-    head.appendChild(no);
-    head.appendChild(el('p', 'q-ko', q.ko || ''));
-    card.appendChild(head);
-
-    if (q.parts && q.parts.length) {
-      var row = el('div', 'q-parts');
-      q.parts.forEach(function (part, i) {
-        if (i) row.appendChild(el('span', 'q-arrow', '→'));
-        row.appendChild(el('span', 'q-part', part));
-      });
-      card.appendChild(row);
-    }
-
-    /* 영어 힌트와 포인트는 기본으로 접어 두고 `힌트 보기`로 펼쳐요.
-       처음 화면에는 우리말 문장·어순 덩어리·입력칸만 보입니다. */
-    var hintBox = el('div', 'q-hintbox');
-    hintBox.id = hintBoxId;
-    hintBox.hidden = true;
+  /* 영어 힌트·포인트를 hintBox에 채우고, 힌트가 있는지 돌려줘요. */
+  function fillHintBox(q, hintBox) {
     var hasHint = false;
 
     if (q.hints && q.hints.length) {
@@ -635,6 +661,76 @@
       note.appendChild(rich(q.point));
       hintBox.appendChild(note);
     }
+    return hasHint;
+  }
+
+  function compareAnswer(text, cmp, answer) {
+    var mine = String(text || '').trim();
+    if (!mine || !answer) {
+      cmp.hidden = true;
+      return;
+    }
+    var same = normalizeSentence(mine) === normalizeSentence(answer);
+    cmp.hidden = false;
+    cmp.className = 'cmp' + (same ? '' : ' diff');
+    cmp.textContent = same ? '내 답안과 같아요 ✓' : '표현이 조금 달라요 · 뜻이 통하면 괜찮아요';
+  }
+
+  function buildQuestion(day, q, kind) {
+    var key = q.id;
+    var saved = getAnswer(key);
+    var isWriting = kind === 'writing';
+
+    var card = el('article', 'q-card');
+    card.dataset.key = key;
+
+    var hintSeq = (buildQuestion._seq = (buildQuestion._seq || 0) + 1);
+    var hintBoxId = 'q-hint-' + hintSeq;
+
+    var head = el('div', 'q-head');
+    var no = el('span', 'q-no', isWriting ? String(q.no) : (q.no || ''));
+    if (!isWriting && String(q.no || '').length > 3) no.classList.add('wide');
+    head.appendChild(no);
+    head.appendChild(el('p', 'q-ko', q.ko || ''));
+
+    /* 복습 체크: 라벨 줄 오른쪽에 작은 버튼으로 붙여 세로 길이를 늘리지 않아요. */
+    var markBtn = el('button', 'q-mark');
+    markBtn.type = 'button';
+    function paintMark(marked) {
+      markBtn.textContent = marked ? '★ 체크됨' : '☆ 복습';
+      markBtn.classList.toggle('on', marked);
+      markBtn.setAttribute('aria-pressed', marked ? 'true' : 'false');
+      markBtn.setAttribute('aria-label', (marked ? '복습 체크 해제' : '복습 체크') + ': ' + (q.ko || ''));
+      card.classList.toggle('marked', marked);
+    }
+    paintMark(isMarked(key));
+    markBtn.addEventListener('click', function () {
+      var next = !isMarked(key);
+      setMark(key, next);
+      paintMark(next);
+      refreshMarkCounts();
+      toast(next
+        ? '체크했어요. 달력의 ★ 체크 문장 테스트에서 모아 볼 수 있어요.'
+        : '체크를 풀었어요.');
+    });
+    head.appendChild(markBtn);
+    card.appendChild(head);
+
+    if (q.parts && q.parts.length) {
+      var row = el('div', 'q-parts');
+      q.parts.forEach(function (part, i) {
+        if (i) row.appendChild(el('span', 'q-arrow', '→'));
+        row.appendChild(el('span', 'q-part', part));
+      });
+      card.appendChild(row);
+    }
+
+    /* 영어 힌트와 포인트는 기본으로 접어 두고 `힌트 보기`로 펼쳐요.
+       처음 화면에는 우리말 문장·어순 덩어리·입력칸만 보입니다. */
+    var hintBox = el('div', 'q-hintbox');
+    hintBox.id = hintBoxId;
+    hintBox.hidden = true;
+    var hasHint = fillHintBox(q, hintBox);
 
     var input = document.createElement('textarea');
     input.className = 'answer-input';
@@ -682,17 +778,7 @@
     card.appendChild(box);
 
     function syncCompare() {
-      var mine = input.value.trim();
-      var cmpText = cmp.textContent;
-      if (!mine || !q.answer) {
-        cmp.hidden = true;
-        return;
-      }
-      var same = normalizeSentence(mine) === normalizeSentence(q.answer);
-      cmp.hidden = false;
-      cmp.className = 'cmp' + (same ? '' : ' diff');
-      cmp.textContent = same ? '내 답안과 같아요 ✓' : '표현이 조금 달라요 · 뜻이 통하면 괜찮아요';
-      void cmpText;
+      compareAnswer(input.value, cmp, q.answer);
     }
 
     function setHints(open) {
@@ -773,6 +859,191 @@
     return card;
   }
 
+  /* ---------- 체크 문장 테스트 ---------- */
+  /* 체크한 문항을 state.testOrder 순서로 돌려줘요. 새로 체크한 문항은 뒤에 붙어요. */
+  function testItems() {
+    var all = markedItems();
+    if (!state.testOrder) state.testOrder = all.map(function (it) { return it.q.id; });
+    var map = {};
+    all.forEach(function (it) { map[it.q.id] = it; });
+    state.testOrder = state.testOrder.filter(function (id) { return !!map[id]; });
+    all.forEach(function (it) {
+      if (state.testOrder.indexOf(it.q.id) === -1) state.testOrder.push(it.q.id);
+    });
+    return state.testOrder.map(function (id) { return map[id]; });
+  }
+
+  function buildTestCard(item, idx) {
+    var day = item.day;
+    var q = item.q;
+    var key = q.id;
+
+    var card = el('article', 'q-card test-card');
+    card.dataset.key = key;
+
+    var seq = (buildTestCard._seq = (buildTestCard._seq || 0) + 1);
+    var hintBoxId = 'test-hint-' + seq;
+
+    var head = el('div', 'q-head');
+    var no = el('span', 'q-no', 'D' + day.day + '·' + (idx + 1));
+    no.setAttribute('aria-label', 'Day ' + day.day + ' ' + (idx + 1) + '번째');
+    head.appendChild(no);
+    head.appendChild(el('p', 'q-ko', q.ko || ''));
+    card.appendChild(head);
+
+    if (q.parts && q.parts.length) {
+      var row = el('div', 'q-parts');
+      q.parts.forEach(function (part, i) {
+        if (i) row.appendChild(el('span', 'q-arrow', '→'));
+        row.appendChild(el('span', 'q-part', part));
+      });
+      card.appendChild(row);
+    }
+
+    var hintBox = el('div', 'q-hintbox');
+    hintBox.id = hintBoxId;
+    hintBox.hidden = true;
+    var hasHint = fillHintBox(q, hintBox);
+
+    /* 테스트용 입력칸: 학습 답안과 별개라 백지에서 다시 써 볼 수 있고 저장되지 않아요. */
+    var input = document.createElement('textarea');
+    input.className = 'answer-input';
+    input.rows = 1;
+    input.spellcheck = false;
+    input.autocapitalize = 'sentences';
+    input.placeholder = '테스트 답안을 써 보세요 (저장되지 않아요)';
+    input.value = state.testAnswers[key] || '';
+    input.setAttribute('aria-label', (q.ko || '') + ' — 테스트 답안');
+    card.appendChild(input);
+    if (input.value.trim()) card.classList.add('filled');
+
+    var foot = el('div', 'q-foot');
+    var btns = el('div', 'foot-btns');
+
+    var hintBtn = null;
+    if (hasHint) {
+      hintBtn = el('button', 'answer-btn hint-btn', '힌트 보기');
+      hintBtn.type = 'button';
+      hintBtn.setAttribute('aria-expanded', 'false');
+      hintBtn.setAttribute('aria-controls', hintBoxId);
+      btns.appendChild(hintBtn);
+    }
+
+    var btn = el('button', 'answer-btn', '정답 확인');
+    btn.type = 'button';
+    btn.setAttribute('aria-expanded', 'false');
+    btns.appendChild(btn);
+    foot.appendChild(btns);
+
+    var unmark = el('button', 'answer-btn unmark-btn', '체크 해제');
+    unmark.type = 'button';
+    unmark.addEventListener('click', function () {
+      setMark(key, false);
+      toast('체크를 풀었어요.');
+      renderTest();
+      refreshMarkCounts();
+    });
+    foot.appendChild(unmark);
+    card.appendChild(foot);
+
+    card.appendChild(hintBox);
+
+    var box = el('div', 'answer-box');
+    box.hidden = true;
+    box.appendChild(el('span', 'ans-label', '모범 답안'));
+    box.appendChild(el('p', 'ans-en', q.answer || ''));
+    var cmp = el('span', 'cmp');
+    cmp.hidden = true;
+    box.appendChild(cmp);
+    card.appendChild(box);
+
+    function setHints(open) {
+      if (!hintBtn) return;
+      state.testHints[key] = !!open;
+      hintBox.hidden = !open;
+      hintBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      hintBtn.textContent = open ? '힌트 숨기기' : '힌트 보기';
+    }
+
+    if (hintBtn) {
+      hintBtn.addEventListener('click', function () {
+        setHints(hintBox.hidden);
+      });
+      if (state.testHints[key]) setHints(true);
+    }
+
+    function setReveal(open) {
+      state.testReveal[key] = !!open;
+      box.hidden = !open;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? '정답 숨기기' : '정답 확인';
+      if (open) compareAnswer(input.value, cmp, q.answer);
+    }
+
+    btn.addEventListener('click', function () {
+      setReveal(box.hidden);
+    });
+
+    if (state.testReveal[key]) setReveal(true);
+
+    function autoGrow() {
+      input.style.height = 'auto';
+      input.style.height = Math.max(42, input.scrollHeight) + 'px';
+    }
+
+    input.addEventListener('input', function () {
+      state.testAnswers[key] = input.value;
+      card.classList.toggle('filled', !!input.value.trim());
+      autoGrow();
+      if (!box.hidden) compareAnswer(input.value, cmp, q.answer);
+    });
+
+    setTimeout(autoGrow, 0);
+    return card;
+  }
+
+  function renderTest() {
+    var list = $('test-list');
+    list.textContent = '';
+    var items = testItems();
+    $('test-count').textContent = items.length + '문장';
+    $('test-shuffle').disabled = !items.length;
+    $('test-empty').hidden = !!items.length;
+    list.hidden = !items.length;
+    items.forEach(function (it, i) {
+      list.appendChild(buildTestCard(it, i));
+    });
+  }
+
+  function openTest() {
+    var items = markedItems();
+    if (!items.length) {
+      toast('아직 체크한 문장이 없어요. 학습 화면에서 문항 오른쪽 ☆ 복습을 눌러 체크해 두세요.');
+      return;
+    }
+    if (!state.testOrder || !state.testOrder.length) {
+      state.testOrder = items.map(function (it) { return it.q.id; });
+    }
+    state.view = 'test';
+    $('cal-view').hidden = true;
+    $('day-view').hidden = true;
+    $('test-view').hidden = false;
+    document.body.classList.remove('view-day');
+    renderTest();
+    window.scrollTo(0, 0);
+  }
+
+  function shuffleTest() {
+    var order = state.testOrder || [];
+    for (var i = order.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = order[i];
+      order[i] = order[j];
+      order[j] = t;
+    }
+    renderTest();
+  }
+
   /* 빈 답안 키를 남기지 않아 다른 기기와 합칠 때 지운 답이 되살아나지 않게 해요. */
   function removeEmptyDayKeys() {
     Object.keys(state.doc.answers).forEach(function (k) {
@@ -800,6 +1071,9 @@
 
     var wrList = $('writing-list');
     wrList.textContent = '';
+    var wCount = (day.writing || []).length;
+    $('step2-title').textContent = '응용하여 쓰기 · ' + wCount + '문장';
+    $('step2-count').textContent = wCount + '문장';
     (day.writing || []).forEach(function (q) {
       wrList.appendChild(buildQuestion(day, q, 'writing'));
     });
@@ -934,6 +1208,7 @@
           saveLocal();
           renderDayStrip();
           renderDay();
+          if (state.view === 'test') renderTest();
           if (state.view === 'calendar') renderCalendar();
         } else {
           state.doc = merged;
@@ -1041,6 +1316,12 @@
       var day = dayByDate(ymd(new Date()));
       if (day) openDay(day.id);
     });
+
+    /* 체크 문장 테스트 */
+    $('cal-review-test').addEventListener('click', openTest);
+    $('test-back').addEventListener('click', showCalendar);
+    $('test-empty-back').addEventListener('click', showCalendar);
+    $('test-shuffle').addEventListener('click', shuffleTest);
     $('cal-prev').addEventListener('click', function () {
       var m = state.calMonth - 1;
       var y = state.calYear;

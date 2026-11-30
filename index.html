@@ -62,7 +62,40 @@
         <span class="arr" aria-hidden="true">→</span>
       </button>
 
+      <button type="button" class="cal-review-test" id="cal-review-test" data-empty="true">
+        <span id="cal-review-test-label">★ 체크 문장 테스트 (0개)</span>
+        <span class="arr" aria-hidden="true">→</span>
+      </button>
+
       <p class="cal-note">새 학습은 평일(월~금)에 올라와요. 주말에는 밀린 평일 학습을 복습·보충할 수 있어요.</p>
+    </section>
+
+    <!-- ===================== 체크 문장 테스트 ===================== -->
+    <section class="test-view" id="test-view" hidden aria-labelledby="test-title">
+      <button type="button" class="back-btn" id="test-back">
+        <span aria-hidden="true">←</span> 캘린더로
+      </button>
+
+      <div class="test-head">
+        <span class="step-badge">★ 테스트</span>
+        <h2 class="test-title" id="test-title">체크 문장 테스트</h2>
+        <p class="test-sub" id="test-sub">체크해 둔 문장만 모아 우리말을 영어로 다시 써 봐요. 여기 쓴 답은 저장되지 않아요.</p>
+      </div>
+
+      <div class="test-tools">
+        <button type="button" class="btn-soft" id="test-shuffle">순서 섞기</button>
+        <span class="test-count" id="test-count">0문장</span>
+      </div>
+
+      <div class="q-list" id="test-list"></div>
+
+      <div class="finish-card test-empty" id="test-empty" hidden>
+        <div class="finish-text">
+          <strong>체크한 문장이 없어요</strong>
+          <p>학습 화면에서 문항 오른쪽의 <b>☆ 복습</b>을 누르면 이 테스트에 모여요.</p>
+        </div>
+        <button type="button" class="btn-soft" id="test-empty-back">캘린더로</button>
+      </div>
     </section>
 
     <!-- ===================== 학습 화면 ===================== -->
@@ -86,7 +119,7 @@
 
       <div class="step-nav">
         <a href="#step1" class="step-link">STEP 1 <span>뼈대 확장</span></a>
-        <a href="#step2" class="step-link">STEP 2 <span>10문장</span></a>
+        <a href="#step2" class="step-link">STEP 2 <span id="step2-count">문장</span></a>
       </div>
 
       <!-- STEP 1 -->
@@ -108,7 +141,7 @@
         <div class="step-head step-head-row">
           <div>
             <span class="step-badge">STEP 2</span>
-            <h2 id="step2-title">응용하여 쓰기 · 10문장</h2>
+            <h2 id="step2-title">응용하여 쓰기</h2>
             <p class="step-sub">어순 구조만 보고 먼저 만들어 보고, 막히면 힌트를 눌러 보세요.</p>
           </div>
           <button type="button" class="btn-soft" id="toggle-all-answers" aria-pressed="false">정답 모두 보기</button>
@@ -134,7 +167,7 @@
 
       <footer class="app-foot">
         <p id="foot-sync">이 기기에 자동 저장돼요. ☁️를 연결하면 폰과 PC에서 이어서 볼 수 있어요.</p>
-        <p class="foot-ver">나만의 영어 공부 · v7</p>
+        <p class="foot-ver">나만의 영어 공부 · v9</p>
       </footer>
     </div>
   </main>
