@@ -471,6 +471,14 @@ h1 {
 .day-view .day-strip { margin-top: 8px; }
 
 /* ---------- 스티커 ---------- */
+/* 이모지가 글꼴 대체로 검정 글자로 보이지 않게 색 이모지 글꼴을 먼저 씁니다. */
+.cal-sticker,
+.sticker-preview,
+.sticker-choice {
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji",
+    -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
 .sticker-open {
   flex: none;
   display: inline-flex;

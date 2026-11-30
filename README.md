@@ -78,5 +78,5 @@ manifest.json, sw.js  PWA(홈 화면에 추가 · 오프라인)
 ## 참고
 
 - `robots.txt`로 검색 노출을 막아 두었어요(`noindex`).
-- 화면(`styles.css`·`app.js`·`index.html`)을 고쳐 올릴 때는 `sw.js`의 `CACHE` 이름(예: `english-v2` → `english-v4`)도 함께 올려 주세요. 그래야 폰에 저장된 예전 화면이 남지 않아요. (`data/days.json`은 네트워크 우선이라 이름을 올리지 않아도 새 Day가 바로 보여요. HTML 화면도 네트워크 우선으로 받습니다.)
+- 화면(`styles.css`·`app.js`·`index.html`)을 고쳐 올릴 때는 `sw.js`의 `CACHE` 이름(예: `english-v2` → `english-v5`)도 함께 올려 주세요. 그래야 폰에 저장된 예전 화면이 남지 않아요. (`data/days.json`은 네트워크 우선이라 이름을 올리지 않아도 새 Day가 바로 보여요. HTML 화면도 네트워크 우선으로 받습니다.)
 - 답안은 이 기기에 먼저 저장되므로 토큰을 연결하지 않아도 그대로 쓸 수 있어요.
