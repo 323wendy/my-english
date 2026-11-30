@@ -1,15 +1,15 @@
 {
   "app": "my-english",
   "version": 1,
-  "updatedAt": "2026-11-30T04:34:46.170Z",
+  "updatedAt": "2026-11-30T04:34:52.555Z",
   "answers": {
     "day1-e1": {
       "text": "She raised books at the cafe every weekend to relieve stress",
       "updatedAt": "2026-11-30T04:34:08.782Z"
     },
     "day1-e2": {
-      "text": "He always have lunch on time",
-      "updatedAt": "2026-11-30T04:34:46.170Z"
+      "text": "He always have lunch on time. No matter how busy it is",
+      "updatedAt": "2026-11-30T04:34:52.555Z"
     }
   },
   "done": {},
