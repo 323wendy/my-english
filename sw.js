@@ -1,6 +1,6 @@
 /* 나만의 영어 공부 — 오프라인 캐시
    앱 껍데기는 캐시하고, 학습 내용(data/days.json)은 항상 새로 확인합니다. */
-const CACHE = 'english-v2';
+const CACHE = 'english-v3';
 const SHELL = [
   './',
   './index.html',

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>나만의 영어 공부</title>
-<meta name="description" content="뼈대 문장에 덩어리를 붙여 영어 문장을 늘려 가는 나만의 영어 공부 노트. STEP 1·2를 직접 써 보고 정답과 비교해요.">
+<meta name="description" content="뼈대 문장에 덩어리를 붙여 영어 문장을 늘려 가는 나만의 영어 공부 노트. 달력에서 그날의 STEP 1·2를 열어 직접 써 보고 정답과 비교해요.">
 <meta name="theme-color" content="#faf8fb">
 <meta name="color-scheme" content="light">
 <meta name="mobile-web-app-capable" content="yes">
@@ -36,71 +36,125 @@
         </button>
       </div>
     </div>
-
-    <nav class="day-strip" id="day-strip" aria-label="Day 선택"></nav>
-
-    <div class="progress-card">
-      <div class="progress-head">
-        <span id="progress-label">아직 쓴 답안이 없어요</span>
-        <strong id="progress-pct">0%</strong>
-      </div>
-      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="오늘 학습 진행률">
-        <i id="progress-bar"></i>
-      </div>
-    </div>
-
-    <div class="step-nav">
-      <a href="#step1" class="step-link">STEP 1 <span>뼈대 확장</span></a>
-      <a href="#step2" class="step-link">STEP 2 <span>10문장</span></a>
-    </div>
   </header>
 
   <main id="main">
 
-    <!-- STEP 1 -->
-    <section class="step" id="step1" aria-labelledby="step1-title">
-      <div class="step-head">
-        <span class="step-badge">STEP 1</span>
-        <h2 id="step1-title">뼈대 문장에서 확장 문장으로</h2>
-        <p class="step-sub" id="step1-sub">오늘의 뼈대 패턴을 한 덩어리씩 늘려 봐요.</p>
+    <!-- ===================== 달력 (첫 화면) ===================== -->
+    <section class="cal-view" id="cal-view" aria-labelledby="cal-title">
+      <div class="cal-bar">
+        <button type="button" class="cal-nav" id="cal-prev" aria-label="이전 달">‹</button>
+        <h2 class="cal-title" id="cal-title">불러오는 중…</h2>
+        <button type="button" class="cal-nav" id="cal-next" aria-label="다음 달">›</button>
+        <button type="button" class="cal-today" id="cal-today">오늘</button>
       </div>
 
-      <article class="pattern-card" id="pattern-card" aria-label="오늘의 뼈대 패턴"></article>
+      <p class="cal-stats" id="cal-stats"></p>
 
-      <h3 class="list-title">직접 만들어 보기 <small>정답은 <b>정답 확인</b>을 눌러야 보여요</small></h3>
-      <div class="q-list" id="exercise-list"></div>
-    </section>
-
-    <!-- STEP 2 -->
-    <section class="step" id="step2" aria-labelledby="step2-title">
-      <div class="step-head step-head-row">
-        <div>
-          <span class="step-badge">STEP 2</span>
-          <h2 id="step2-title">응용하여 쓰기 · 10문장</h2>
-          <p class="step-sub">어순 구조와 힌트만 보고 영어로 만들어 보세요.</p>
-        </div>
-        <button type="button" class="btn-soft" id="toggle-all-answers" aria-pressed="false">정답 모두 보기</button>
+      <div class="cal-week" aria-hidden="true">
+        <span>월</span><span>화</span><span>수</span><span>목</span><span>금</span>
+        <span class="weekend">토</span><span class="weekend">일</span>
       </div>
+      <div class="cal-grid" id="cal-grid" aria-label="학습 달력"></div>
 
-      <div class="q-list" id="writing-list"></div>
-    </section>
-
-    <!-- 오늘 학습 완료 -->
-    <section class="finish-card" id="finish-card">
-      <div class="finish-text">
-        <strong>오늘 학습 완료</strong>
-        <p id="finish-sub">다 써 봤으면 체크해 두세요. Day 탭에 ✓ 표시가 남아요.</p>
-      </div>
-      <button type="button" class="btn-done" id="btn-done" aria-pressed="false">
-        <span class="done-icon" aria-hidden="true">✓</span><span id="btn-done-label">완료로 표시</span>
+      <button type="button" class="cal-open-today" id="cal-open-today" hidden>
+        <span id="cal-open-today-label">오늘 학습 열기</span>
+        <span class="arr" aria-hidden="true">→</span>
       </button>
+
+      <p class="cal-note">새 학습은 평일(월~금)에 올라와요. 주말에는 밀린 평일 학습을 복습·보충할 수 있어요.</p>
     </section>
 
-    <footer class="app-foot">
-      <p id="foot-sync">이 기기에 자동 저장돼요. ☁️를 연결하면 폰과 PC에서 이어서 볼 수 있어요.</p>
-      <p class="foot-ver">나만의 영어 공부 · v2</p>
-    </footer>
+    <!-- ===================== 학습 화면 ===================== -->
+    <div class="day-view" id="day-view" hidden>
+
+      <button type="button" class="back-btn" id="btn-back">
+        <span aria-hidden="true">←</span> 캘린더로
+      </button>
+
+      <nav class="day-strip" id="day-strip" aria-label="Day 선택"></nav>
+
+      <div class="progress-card">
+        <div class="progress-head">
+          <span id="progress-label">아직 쓴 답안이 없어요</span>
+          <strong id="progress-pct">0%</strong>
+        </div>
+        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="오늘 학습 진행률">
+          <i id="progress-bar"></i>
+        </div>
+      </div>
+
+      <div class="step-nav">
+        <a href="#step1" class="step-link">STEP 1 <span>뼈대 확장</span></a>
+        <a href="#step2" class="step-link">STEP 2 <span>10문장</span></a>
+      </div>
+
+      <!-- STEP 1 -->
+      <section class="step" id="step1" aria-labelledby="step1-title">
+        <div class="step-head">
+          <span class="step-badge">STEP 1</span>
+          <h2 id="step1-title">뼈대 문장에서 확장 문장으로</h2>
+          <p class="step-sub" id="step1-sub">오늘의 뼈대 패턴을 한 덩어리씩 늘려 봐요.</p>
+        </div>
+
+        <article class="pattern-card" id="pattern-card" aria-label="오늘의 뼈대 패턴"></article>
+
+        <h3 class="list-title">직접 만들어 보기 <small>정답은 <b>정답 확인</b>을 눌러야 보여요</small></h3>
+        <div class="q-list" id="exercise-list"></div>
+      </section>
+
+      <!-- STEP 2 -->
+      <section class="step" id="step2" aria-labelledby="step2-title">
+        <div class="step-head step-head-row">
+          <div>
+            <span class="step-badge">STEP 2</span>
+            <h2 id="step2-title">응용하여 쓰기 · 10문장</h2>
+            <p class="step-sub">어순 구조와 힌트만 보고 영어로 만들어 보세요.</p>
+          </div>
+          <button type="button" class="btn-soft" id="toggle-all-answers" aria-pressed="false">정답 모두 보기</button>
+        </div>
+
+        <div class="q-list" id="writing-list"></div>
+      </section>
+
+      <!-- 오늘 학습 완료 -->
+      <section class="finish-card" id="finish-card">
+        <div class="finish-text">
+          <strong>오늘 학습 완료</strong>
+          <p id="finish-sub">다 써 봤으면 체크해 두세요. 달력에 스티커가 붙어요.</p>
+        </div>
+        <button type="button" class="btn-done" id="btn-done" aria-pressed="false">
+          <span class="done-icon" aria-hidden="true">✓</span><span id="btn-done-label">완료로 표시</span>
+        </button>
+        <button type="button" class="sticker-open" id="sticker-open" hidden>
+          <span class="sticker-preview" id="sticker-preview" aria-hidden="true">⭐</span>
+          <span id="sticker-open-label">스티커 바꾸기</span>
+        </button>
+      </section>
+
+      <footer class="app-foot">
+        <p id="foot-sync">이 기기에 자동 저장돼요. ☁️를 연결하면 폰과 PC에서 이어서 볼 수 있어요.</p>
+        <p class="foot-ver">나만의 영어 공부 · v3</p>
+      </footer>
+    </div>
   </main>
+</div>
+
+<!-- ===================== 스티커 고르기 ===================== -->
+<div class="modal" id="sticker-modal" hidden>
+  <div class="sheet sticker-sheet" role="dialog" aria-modal="true" aria-labelledby="sticker-title">
+    <div class="sheet-head">
+      <h2 id="sticker-title">스티커 고르기</h2>
+      <button type="button" class="icon-btn" id="sticker-close" aria-label="닫기">×</button>
+    </div>
+    <div class="form-body">
+      <p class="sticker-lead" id="sticker-lead">완료한 날에 붙일 스티커를 골라 주세요.</p>
+      <div class="sticker-grid" id="sticker-grid" role="listbox" aria-label="스티커 목록"></div>
+    </div>
+    <div class="sheet-actions">
+      <button type="button" class="btn-soft" id="sticker-remove">스티커 빼기</button>
+    </div>
+  </div>
 </div>
 
 <!-- ===================== GitHub 동기화 ===================== -->

@@ -266,6 +266,261 @@ h1 {
 .step-link span { font-weight: 600; color: var(--ink-3); font-size: 10.5px; }
 .step-link:active { background: #fff; }
 
+/* ---------- 달력 (첫 화면) ---------- */
+.cal-view { padding-top: 4px; }
+
+.cal-bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 4px;
+}
+.cal-nav {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, .82);
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  padding: 0 0 2px;
+}
+.cal-nav:active { background: #fff; }
+.cal-title {
+  flex: 1;
+  margin: 0;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -.4px;
+  font-variant-numeric: tabular-nums;
+}
+.cal-today {
+  flex: none;
+  height: 28px;
+  padding: 0 9px;
+  border: 1px solid var(--accent-line);
+  border-radius: 9px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: -.2px;
+}
+.cal-stats {
+  margin: 0 0 6px;
+  font-size: 10.8px;
+  font-weight: 700;
+  color: var(--ink-2);
+  letter-spacing: -.1px;
+}
+
+.cal-week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+  margin-bottom: 3px;
+}
+.cal-week span {
+  text-align: center;
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--ink-3);
+  padding: 1px 0;
+}
+.cal-week span.weekend { color: var(--rose-ink); opacity: .7; }
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+}
+.cal-cell {
+  position: relative;
+  aspect-ratio: 1 / 1.05;
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .5);
+}
+.cal-cell.blank { border-color: transparent; background: none; }
+.cal-cell.weekend { background: rgba(246, 241, 250, .85); }
+.cal-cell.has-day { background: #fff; border-color: var(--line); box-shadow: 0 1px 4px -2px rgba(70, 54, 86, .18); }
+.cal-cell.today { border-color: var(--accent-line); box-shadow: 0 0 0 2px rgba(138, 118, 194, .14); }
+.cal-cell.done { background: linear-gradient(180deg, #fff, #fbf6ff); }
+
+.cal-day {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 3px 1px 2px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--ink-2);
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0;
+  line-height: 1.2;
+}
+.cal-num {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.cal-cell.has-day .cal-num { color: var(--ink); font-weight: 800; }
+.cal-cell.today .cal-num { color: var(--accent-ink); font-weight: 900; }
+.cal-tag {
+  margin-top: 1px;
+  font-size: 8.5px;
+  font-weight: 800;
+  color: var(--accent-ink);
+  letter-spacing: -.2px;
+  white-space: nowrap;
+}
+.cal-prog {
+  font-size: 8px;
+  font-weight: 700;
+  color: var(--mint-ink);
+  letter-spacing: -.1px;
+  white-space: nowrap;
+}
+
+.cal-sticker {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 21px;
+  height: 21px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  font-size: 14px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+}
+.cal-sticker:active { background: rgba(120, 100, 150, .12); }
+.cal-sticker.empty {
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--ink-3);
+  border: 1px dashed var(--line);
+  background: rgba(255, 255, 255, .8);
+}
+
+.cal-note {
+  margin: 8px 0 0;
+  padding: 7px 9px;
+  border-radius: 9px;
+  background: var(--mint);
+  color: #2f6a51;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.cal-open-today {
+  width: 100%;
+  margin: 8px 0 0;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 13px;
+  border: 1px solid var(--accent-line);
+  border-radius: 12px;
+  background: linear-gradient(180deg, #fff, #f8f4ff);
+  color: var(--accent-ink);
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: -.25px;
+  box-shadow: 0 2px 10px -6px rgba(90, 70, 130, .4);
+}
+.cal-open-today[hidden] { display: none; }
+.cal-open-today:active { background: #fff; }
+.cal-open-today .arr { font-size: 13px; opacity: .6; }
+
+/* ---------- 학습 화면으로 ---------- */
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 2px 0 0;
+  padding: 5px 10px 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .85);
+  color: var(--ink-2);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: -.2px;
+}
+.back-btn:active { background: #fff; color: var(--ink); }
+
+.day-view .day-strip { margin-top: 8px; }
+
+/* ---------- 스티커 ---------- */
+.sticker-open {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink-2);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: -.2px;
+}
+.sticker-open[hidden] { display: none; }
+.sticker-open:active { background: var(--surface-2); }
+.sticker-preview { font-size: 15px; line-height: 1; }
+
+.sticker-sheet { max-height: 62dvh; }
+.sticker-lead {
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+  font-weight: 600;
+  line-height: 1.5;
+}
+.sticker-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.sticker-choice {
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  line-height: 1;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface-2);
+  transition: transform .12s ease, border-color .15s ease, background .15s ease;
+}
+.sticker-choice:active { transform: scale(.95); }
+.sticker-choice.on {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 2px rgba(138, 118, 194, .16);
+}
+
 /* ---------- 섹션 ---------- */
 main { padding: 0 16px; }
 

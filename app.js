@@ -10,12 +10,21 @@
   var UI_KEY = 'my-english:ui:v1';
   var SYNC_FILE = 'data/answers.json';
 
+  /* 완료한 날에 붙일 수 있는 스티커 */
+  var STICKERS = ['\u2b50', '\ud83d\udc23', '\ud83c\udf38', '\ud83d\udd25', '\ud83c\udf40', '\ud83c\udf89', '\ud83d\udc9c', '\u2600\ufe0f'];
+  var DEFAULT_STICKER = STICKERS[0];
+
   var state = {
     days: [],
     currentId: '',
-    doc: { app: 'my-english', version: 1, updatedAt: '', answers: {}, done: {} },
+    doc: { app: 'my-english', version: 1, updatedAt: '', answers: {}, done: {}, stickers: {} },
     reveal: {},          /* 세션 동안만: 어떤 문항의 정답을 펼쳤는지 */
     patternOpen: false,  /* STEP 1 확장 설명(2~4단계)을 펼쳐 두었는지 */
+    view: 'calendar',    /* 'calendar' | 'day' */
+    calYear: 0,          /* 달력에 보이는 달 */
+    calMonth: 0,
+    lastSticker: DEFAULT_STICKER,
+    stickerTarget: '',
     remoteSha: null,
     syncTimer: 0,
     saveTimer: 0,
@@ -83,7 +92,8 @@
       version: 1,
       updatedAt: (d && d.updatedAt) || '',
       answers: {},
-      done: {}
+      done: {},
+      stickers: {}
     };
     var srcA = (d && d.answers) || {};
     Object.keys(srcA).forEach(function (k) {
@@ -101,6 +111,15 @@
         out.done[k] = { done: !!v.done, updatedAt: v.updatedAt || '' };
       } else {
         out.done[k] = { done: !!v, updatedAt: '' };
+      }
+    });
+    var srcS = (d && d.stickers) || {};
+    Object.keys(srcS).forEach(function (k) {
+      var v = srcS[k];
+      if (v && typeof v === 'object' && typeof v.sticker === 'string') {
+        out.stickers[k] = { sticker: v.sticker, updatedAt: v.updatedAt || '' };
+      } else if (typeof v === 'string') {
+        out.stickers[k] = { sticker: v, updatedAt: '' };
       }
     });
     return out;
@@ -128,12 +147,17 @@
       var d = JSON.parse(localStorage.getItem(UI_KEY) || 'null') || {};
       if (typeof d.day === 'string') state.currentId = d.day;
       if (typeof d.patternOpen === 'boolean') state.patternOpen = d.patternOpen;
+      if (typeof d.lastSticker === 'string' && d.lastSticker) state.lastSticker = d.lastSticker;
     } catch (e) { /* noop */ }
   }
 
   function saveUI() {
     try {
-      localStorage.setItem(UI_KEY, JSON.stringify({ day: state.currentId, patternOpen: !!state.patternOpen }));
+      localStorage.setItem(UI_KEY, JSON.stringify({
+        day: state.currentId,
+        patternOpen: !!state.patternOpen,
+        lastSticker: state.lastSticker
+      }));
     } catch (e) { /* noop */ }
   }
 
@@ -162,6 +186,23 @@
     state.doc.done[dayId] = { done: !!done, updatedAt: nowISO() };
   }
 
+  function getSticker(dayId) {
+    var rec = state.doc.stickers[dayId];
+    return rec && rec.sticker ? rec.sticker : '';
+  }
+
+  function setSticker(dayId, sticker) {
+    if (!sticker) {
+      delete state.doc.stickers[dayId];
+    } else {
+      state.doc.stickers[dayId] = { sticker: sticker, updatedAt: nowISO() };
+      state.lastSticker = sticker;
+      saveUI();
+    }
+    saveLocal();
+    scheduleSync();
+  }
+
   /* ---------- 두 기록 합치기 (문항별로 나중에 고친 답) ---------- */
   function newer(a, b) {
     if (!a) return b;
@@ -180,6 +221,9 @@
     });
     Object.keys(remote.done).forEach(function (k) {
       merged.done[k] = newer(merged.done[k], remote.done[k]);
+    });
+    Object.keys(remote.stickers).forEach(function (k) {
+      merged.stickers[k] = newer(merged.stickers[k], remote.stickers[k]);
     });
     var tl = Date.parse(localDoc && localDoc.updatedAt || '') || 0;
     var tr = Date.parse(remote.updatedAt || '') || 0;
@@ -245,6 +289,204 @@
 
       strip.appendChild(b);
     });
+  }
+
+  /* ---------- 달력 ---------- */
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function ymd(date) {
+    return date.getFullYear() + '-' + pad2(date.getMonth() + 1) + '-' + pad2(date.getDate());
+  }
+  function parseYmd(s) {
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(String(s || ''));
+    return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : null;
+  }
+  function dayByDate(str) {
+    var t = parseYmd(str);
+    if (!t) return null;
+    for (var i = 0; i < state.days.length; i++) {
+      var d = parseYmd(state.days[i].date);
+      if (d && d.getTime() === t.getTime()) return state.days[i];
+    }
+    return null;
+  }
+
+  function renderCalendar() {
+    var y = state.calYear;
+    var m = state.calMonth;
+    var grid = $('cal-grid');
+    var first = new Date(y, m, 1);
+    var startCol = (first.getDay() + 6) % 7;   /* 월요일 = 0 */
+    var lastDate = new Date(y, m + 1, 0).getDate();
+    var todayStr = ymd(new Date());
+    var total = 0;
+    var doneCount = 0;
+
+    $('cal-title').textContent = y + '년 ' + (m + 1) + '월';
+    grid.textContent = '';
+
+    function blankCell() {
+      var b = el('div', 'cal-cell blank');
+      b.setAttribute('aria-hidden', 'true');
+      return b;
+    }
+
+    for (var i = 0; i < startCol; i++) grid.appendChild(blankCell());
+
+    for (var d = 1; d <= lastDate; d++) {
+      var date = new Date(y, m, d);
+      var key = ymd(date);
+      var wd = date.getDay();
+      var day = dayByDate(key);
+      var done = !!(day && isDone(day.id));
+
+      var cell = el('div', 'cal-cell' + (wd === 0 || wd === 6 ? ' weekend' : ''));
+      if (key === todayStr) cell.classList.add('today');
+      if (day) cell.classList.add('has-day');
+      if (done) cell.classList.add('done');
+      if (day) total++;
+      if (done) doneCount++;
+
+      var btn = el('button', 'cal-day');
+      btn.type = 'button';
+      btn.setAttribute('aria-label', (m + 1) + '월 ' + d + '일' + (day ? ' · Day ' + day.day + ' 열기' : ' · 올라온 학습 없음'));
+      btn.appendChild(el('span', 'cal-num', String(d)));
+      if (day) {
+        btn.appendChild(el('span', 'cal-tag', 'Day ' + day.day));
+        var t = dayTotals(day);
+        if (t.filled) btn.appendChild(el('span', 'cal-prog', t.filled + '/' + t.total));
+      }
+      btn.addEventListener('click', (function (dayRef) {
+        return function () {
+          if (dayRef) openDay(dayRef.id);
+          else toast('이 날은 올라온 학습이 없어요.');
+        };
+      })(day));
+      cell.appendChild(btn);
+
+      if (done) {
+        var sticker = getSticker(day.id);
+        var sb = el('button', 'cal-sticker' + (sticker ? '' : ' empty'), sticker || '+');
+        sb.type = 'button';
+        sb.setAttribute('aria-label', sticker ? ('Day ' + day.day + ' 스티커 바꾸기') : ('Day ' + day.day + ' 스티커 붙이기'));
+        sb.addEventListener('click', (function (dayRef) {
+          return function (ev) { ev.stopPropagation(); openSticker(dayRef.id); };
+        })(day));
+        cell.appendChild(sb);
+      }
+
+      grid.appendChild(cell);
+    }
+
+    var tail = (7 - ((startCol + lastDate) % 7)) % 7;
+    for (var j = 0; j < tail; j++) grid.appendChild(blankCell());
+
+    $('cal-stats').textContent = total
+      ? (m + 1) + '월 학습 ' + total + '일 · 완료 ' + doneCount + '일'
+      : (m + 1) + '월에는 올라온 학습이 없어요';
+    $('day-summary').textContent = '달력에서 날짜를 눌러 그날 학습을 열어요';
+
+    /* 오늘 날짜에 학습이 있으면 바로 열기 버튼 */
+    var todayDay = dayByDate(todayStr);
+    var quick = $('cal-open-today');
+    if (quick) {
+      quick.hidden = !todayDay;
+      if (todayDay) {
+        $('cal-open-today-label').textContent = '오늘 학습 열기 · Day ' + todayDay.day;
+      }
+    }
+  }
+
+  function showCalendar() {
+    state.view = 'calendar';
+    $('day-view').hidden = true;
+    $('cal-view').hidden = false;
+    document.body.classList.remove('view-day');
+    renderCalendar();
+    window.scrollTo(0, 0);
+  }
+
+  function openDay(id) {
+    var day = null;
+    for (var i = 0; i < state.days.length; i++) {
+      if (state.days[i].id === id) day = state.days[i];
+    }
+    if (!day) return;
+    state.currentId = day.id;
+    saveUI();
+    state.view = 'day';
+    $('cal-view').hidden = true;
+    $('day-view').hidden = false;
+    document.body.classList.add('view-day');
+    renderDayStrip();
+    renderDay();
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- 스티커 ---------- */
+  function currentSticker() {
+    var day = currentDay();
+    return day ? getSticker(day.id) : '';
+  }
+
+  function renderStickerUI() {
+    var day = currentDay();
+    var btn = $('sticker-open');
+    if (!btn) return;
+    if (!day || !isDone(day.id)) {
+      btn.hidden = true;
+      return;
+    }
+    var s = getSticker(day.id);
+    $('sticker-preview').textContent = s || DEFAULT_STICKER;
+    $('sticker-open-label').textContent = s ? '스티커 바꾸기' : '스티커 붙이기';
+    btn.hidden = false;
+  }
+
+  function openSticker(dayId) {
+    var target = dayId || (currentDay() ? currentDay().id : '');
+    if (!target) return;
+    state.stickerTarget = target;
+
+    var grid = $('sticker-grid');
+    grid.textContent = '';
+    var cur = getSticker(target);
+    STICKERS.forEach(function (s) {
+      var b = el('button', 'sticker-choice' + (cur === s ? ' on' : ''), s);
+      b.type = 'button';
+      b.setAttribute('role', 'option');
+      b.setAttribute('aria-selected', cur === s ? 'true' : 'false');
+      b.setAttribute('aria-label', '스티커 ' + s);
+      b.addEventListener('click', function () {
+        state.stickerTarget = target;
+        applySticker(target, s);
+        closeSticker();
+      });
+      grid.appendChild(b);
+    });
+
+    var d = null;
+    for (var i = 0; i < state.days.length; i++) {
+      if (state.days[i].id === target) d = state.days[i];
+    }
+    $('sticker-lead').textContent = d
+      ? ('Day ' + d.day + ' (' + fmtDate(d.date) + ')에 붙일 스티커를 골라 주세요.')
+      : '붙일 스티커를 골라 주세요.';
+    $('sticker-remove').hidden = !cur;
+
+    $('sticker-modal').hidden = false;
+    document.body.classList.add('modal-open');
+  }
+
+  function closeSticker() {
+    $('sticker-modal').hidden = true;
+    if ($('sync-modal').hidden) document.body.classList.remove('modal-open');
+  }
+
+  function applySticker(dayId, sticker) {
+    setSticker(dayId, sticker);
+    renderStickerUI();
+    if (state.view === 'calendar') renderCalendar();
+    toast(sticker ? '스티커를 붙였어요.' : '스티커를 뺐어요.');
   }
 
   /* ---------- STEP 1 · 대표 패턴 ---------- */
@@ -529,11 +771,12 @@
     doneBtn.setAttribute('aria-pressed', done ? 'true' : 'false');
     $('btn-done-label').textContent = done ? '완료했어요' : '완료로 표시';
     $('finish-sub').textContent = done
-      ? '완료로 표시했어요. Day 탭에 ✓가 남아 있어요.'
-      : '다 써 봤으면 체크해 두세요. Day 탭에 ✓ 표시가 남아요.';
+      ? '완료로 표시했어요. 달력에 스티커를 붙일 수 있어요.'
+      : '다 써 봤으면 체크해 두세요. 달력에 스티커가 붙어요.';
 
     updateProgress();
     updateDayChipStates();
+    renderStickerUI();
   }
 
   function updateProgress() {
@@ -633,7 +876,7 @@
 
   function closeSyncModal() {
     $('sync-modal').hidden = true;
-    document.body.classList.remove('modal-open');
+    if ($('sticker-modal').hidden) document.body.classList.remove('modal-open');
   }
 
   function pullAndMerge(sha) {
@@ -646,6 +889,7 @@
           saveLocal();
           renderDayStrip();
           renderDay();
+          if (state.view === 'calendar') renderCalendar();
         } else {
           state.doc = merged;
         }
@@ -745,6 +989,50 @@
     $('sync-modal').addEventListener('click', function (e) {
       if (e.target === $('sync-modal')) closeSyncModal();
     });
+
+    /* 달력 */
+    $('btn-back').addEventListener('click', showCalendar);
+    $('cal-open-today').addEventListener('click', function () {
+      var day = dayByDate(ymd(new Date()));
+      if (day) openDay(day.id);
+    });
+    $('cal-prev').addEventListener('click', function () {
+      var m = state.calMonth - 1;
+      var y = state.calYear;
+      if (m < 0) { m = 11; y -= 1; }
+      state.calMonth = m;
+      state.calYear = y;
+      renderCalendar();
+    });
+    $('cal-next').addEventListener('click', function () {
+      var m = state.calMonth + 1;
+      var y = state.calYear;
+      if (m > 11) { m = 0; y += 1; }
+      state.calMonth = m;
+      state.calYear = y;
+      renderCalendar();
+    });
+    $('cal-today').addEventListener('click', function () {
+      var now = new Date();
+      state.calYear = now.getFullYear();
+      state.calMonth = now.getMonth();
+      renderCalendar();
+    });
+
+    /* 스티커 */
+    $('sticker-open').addEventListener('click', function () {
+      var day = currentDay();
+      if (day) openSticker(day.id);
+    });
+    $('sticker-close').addEventListener('click', closeSticker);
+    $('sticker-modal').addEventListener('click', function (e) {
+      if (e.target === $('sticker-modal')) closeSticker();
+    });
+    $('sticker-remove').addEventListener('click', function () {
+      if (!state.stickerTarget) return closeSticker();
+      applySticker(state.stickerTarget, '');
+      closeSticker();
+    });
     $('sync-connect').addEventListener('click', connectSync);
     $('sync-unlink').addEventListener('click', function () {
       if (!window.EnglishSync) return;
@@ -778,14 +1066,18 @@
       $('btn-done').setAttribute('aria-pressed', next ? 'true' : 'false');
       $('btn-done-label').textContent = next ? '완료했어요' : '완료로 표시';
       $('finish-sub').textContent = next
-        ? '완료로 표시했어요. Day 탭에 ✓가 남아 있어요.'
-        : '다 써 봤으면 체크해 두세요. Day 탭에 ✓ 표시가 남아요.';
+        ? '완료로 표시했어요. 달력에 스티커를 붙일 수 있어요.'
+        : '다 써 봤으면 체크해 두세요. 달력에 스티커가 붙어요.';
+      if (next && !getSticker(day.id)) setSticker(day.id, state.lastSticker || DEFAULT_STICKER);
+      renderStickerUI();
       updateDayChipStates();
-      if (next) toast('Day ' + day.day + ' 완료로 표시했어요.');
+      if (next) toast('Day ' + day.day + ' 완료! 달력에 스티커를 붙였어요.');
     });
 
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !$('sync-modal').hidden) closeSyncModal();
+      if (e.key !== 'Escape') return;
+      if (!$('sticker-modal').hidden) { closeSticker(); return; }
+      if (!$('sync-modal').hidden) closeSyncModal();
     });
 
     window.addEventListener('online', function () {
@@ -839,8 +1131,15 @@
         var exists = state.days.some(function (d) { return d.id === state.currentId; });
         if (!exists) state.currentId = state.days[state.days.length - 1].id;
         state.loaded = true;
+
+        var now = new Date();
+        state.calYear = now.getFullYear();
+        state.calMonth = now.getMonth();
+
         renderDayStrip();
         renderDay();
+        renderCalendar();
+        showCalendar();
 
         if (window.EnglishSync && window.EnglishSync.config().hasToken) {
           pullAndMerge().then(function () {
