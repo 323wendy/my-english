@@ -1,6 +1,6 @@
 /* 나만의 영어 공부 — 오프라인 캐시
    앱 껍데기는 캐시하고, 학습 내용(data/days.json)은 항상 새로 확인합니다. */
-const CACHE = 'english-v1';
+const CACHE = 'english-v2';
 const SHELL = [
   './',
   './index.html',
@@ -41,6 +41,20 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+
+  // 화면(HTML)은 네트워크 우선 — 새 버전이 새로고침에 바로 반영되도록
+  if (request.mode === 'navigate') {
+    event.respondWith(
+      fetch(request, { cache: 'no-store' })
+        .then((response) => {
+          const copy = response.clone();
+          caches.open(CACHE).then((cache) => cache.put(request, copy)).catch(() => {});
+          return response;
+        })
+        .catch(() => caches.match(request).then((hit) => hit || caches.match('./index.html')))
+    );
+    return;
+  }
 
   // 학습 내용은 네트워크 우선 (새 Day가 바로 보이도록)
   if (DATA_FILES.some((name) => url.pathname.endsWith(name))) {

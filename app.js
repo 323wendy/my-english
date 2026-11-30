@@ -15,6 +15,7 @@
     currentId: '',
     doc: { app: 'my-english', version: 1, updatedAt: '', answers: {}, done: {} },
     reveal: {},          /* 세션 동안만: 어떤 문항의 정답을 펼쳤는지 */
+    patternOpen: false,  /* STEP 1 확장 설명(2~4단계)을 펼쳐 두었는지 */
     remoteSha: null,
     syncTimer: 0,
     saveTimer: 0,
@@ -126,12 +127,13 @@
     try {
       var d = JSON.parse(localStorage.getItem(UI_KEY) || 'null') || {};
       if (typeof d.day === 'string') state.currentId = d.day;
+      if (typeof d.patternOpen === 'boolean') state.patternOpen = d.patternOpen;
     } catch (e) { /* noop */ }
   }
 
   function saveUI() {
     try {
-      localStorage.setItem(UI_KEY, JSON.stringify({ day: state.currentId }));
+      localStorage.setItem(UI_KEY, JSON.stringify({ day: state.currentId, patternOpen: !!state.patternOpen }));
     } catch (e) { /* noop */ }
   }
 
@@ -246,10 +248,27 @@
   }
 
   /* ---------- STEP 1 · 대표 패턴 ---------- */
+  function stepItem(s) {
+    var li = el('li');
+    li.appendChild(el('span', 'step-n', String(s.n)));
+    var body = el('div', 'step-body');
+    body.appendChild(el('span', 's-label', s.label || ''));
+    body.appendChild(el('span', 's-ko', s.ko || ''));
+    if (s.hint) {
+      var h = el('p', 'step-hint');
+      h.appendChild(rich(s.hint));
+      body.appendChild(h);
+    }
+    if (s.answer) body.appendChild(el('p', 'step-ans', s.answer));
+    li.appendChild(body);
+    return li;
+  }
+
   function renderPattern(day) {
     var card = $('pattern-card');
     card.textContent = '';
     var p = day.pattern || {};
+    var steps = p.steps || [];
 
     card.appendChild(el('span', 'pattern-label', '오늘의 뼈대 패턴'));
     card.appendChild(el('p', 'pattern-ko', p.ko || ''));
@@ -266,31 +285,48 @@
       card.appendChild(ans);
     }
 
-    if (p.steps && p.steps.length) {
-      var ol = el('ol', 'steps');
-      p.steps.forEach(function (s) {
-        var li = el('li');
-        li.appendChild(el('span', 'step-n', String(s.n)));
-        var body = el('div', 'step-body');
-        var label = el('span', 's-label', s.label + '  ');
-        body.appendChild(label);
-        body.appendChild(el('span', 's-ko', s.ko || ''));
-        if (s.hint) {
-          var h = el('p', 'step-hint');
-          h.appendChild(rich(s.hint));
-          body.appendChild(h);
-        }
-        if (s.answer) body.appendChild(el('p', 'step-ans', s.answer));
-        li.appendChild(body);
-        ol.appendChild(li);
-      });
-      card.appendChild(ol);
+    /* 1단계(핵심 뼈대)는 늘 보이고, 2~4단계 설명과 팁은 접어 둡니다.
+       펼친 상태는 기기에 기억해 두어 다음에도 그대로 보여요. */
+    if (steps.length) {
+      var firstOl = el('ol', 'steps steps-first');
+      firstOl.appendChild(stepItem(steps[0]));
+      card.appendChild(firstOl);
     }
 
-    if (p.tip) {
-      var tip = el('p', 'tip');
-      tip.appendChild(rich(p.tip));
-      card.appendChild(tip);
+    var rest = steps.slice(1);
+    if (rest.length || p.tip) {
+      var more = document.createElement('details');
+      more.className = 'pattern-more';
+
+      var sum = document.createElement('summary');
+      var sumLabel = rest.length > 1
+        ? (rest[0].n + '~' + rest[rest.length - 1].n + '단계 · 덩어리 붙이기')
+        : (rest.length ? (rest[0].n + '단계 · 덩어리 붙이기') : '한 걸음 더');
+      sum.appendChild(el('span', '', sumLabel));
+      var side = el('span', 'more-side', state.patternOpen ? '접기' : '펼치기');
+      sum.appendChild(side);
+      more.appendChild(sum);
+
+      if (rest.length) {
+        var ol = el('ol', 'steps');
+        rest.forEach(function (s) { ol.appendChild(stepItem(s)); });
+        more.appendChild(ol);
+      }
+
+      if (p.tip) {
+        var tip = el('p', 'tip');
+        tip.appendChild(rich(p.tip));
+        more.appendChild(tip);
+      }
+
+      if (state.patternOpen) more.open = true;
+      more.addEventListener('toggle', function () {
+        state.patternOpen = more.open;
+        side.textContent = more.open ? '접기' : '펼치기';
+        saveUI();
+      });
+
+      card.appendChild(more);
     }
   }
 
@@ -346,7 +382,7 @@
 
     var input = document.createElement('textarea');
     input.className = 'answer-input';
-    input.rows = 2;
+    input.rows = 1;
     input.spellcheck = false;
     input.autocapitalize = 'sentences';
     input.placeholder = '영어 문장을 써 보세요';
@@ -405,7 +441,7 @@
 
     function autoGrow() {
       input.style.height = 'auto';
-      input.style.height = Math.max(58, input.scrollHeight) + 'px';
+      input.style.height = Math.max(42, input.scrollHeight) + 'px';
     }
 
     var pending = 0;
