@@ -1,7 +1,7 @@
 {
   "app": "my-english",
   "version": 1,
-  "updatedAt": "2026-12-01T02:04:24.524Z",
+  "updatedAt": "2026-12-01T02:04:28.788Z",
   "answers": {
     "day1-e1": {
       "text": "She reads books at the cafe every weekend to relieve stress",
@@ -48,8 +48,8 @@
       "updatedAt": "2026-12-01T02:03:24.087Z"
     },
     "day2-w1": {
-      "text": "I ? bus because i worke",
-      "updatedAt": "2026-12-01T02:04:24.524Z"
+      "text": "I ? bus because i w",
+      "updatedAt": "2026-12-01T02:04:28.788Z"
     }
   },
   "done": {
