@@ -1,7 +1,7 @@
 {
   "app": "my-english",
   "version": 1,
-  "updatedAt": "2026-12-01T02:05:59.396Z",
+  "updatedAt": "2026-12-01T02:06:06.143Z",
   "answers": {
     "day1-e1": {
       "text": "She reads books at the cafe every weekend to relieve stress",
@@ -54,6 +54,10 @@
     "day2-w2": {
       "text": "We have eat dinner ? after watch the movie",
       "updatedAt": "2026-12-01T02:05:46.419Z"
+    },
+    "day2-w3": {
+      "text": "he",
+      "updatedAt": "2026-12-01T02:06:06.143Z"
     }
   },
   "done": {
