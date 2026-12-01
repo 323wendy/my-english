@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "updatedAt": "2026-12-01",
+  "version": 2,
+  "updatedAt": "2026-12-02",
   "source": "매일 영어 문장확장 학습 (Unit 1~3)",
   "days": [
     {
@@ -12,7 +12,13 @@
       "goal": "현재시제로 내 일상을 말하고, 장소 → 시간 → 목적(양보) 순서로 덩어리를 붙여 문장을 늘린다.",
       "pattern": {
         "ko": "나는 잠을 깨려고 매일 아침 식탁에서 커피를 마십니다.",
-        "parts": ["나는 마십니다", "커피를", "식탁에서", "매일 아침", "잠을 깨려고"],
+        "parts": [
+          "나는 마십니다",
+          "커피를",
+          "식탁에서",
+          "매일 아침",
+          "잠을 깨려고"
+        ],
         "answer": "I drink coffee at the table every morning to wake up.",
         "steps": [
           {
@@ -51,12 +57,30 @@
           "id": "day1-e1",
           "no": "유제 1",
           "ko": "그녀는 스트레스를 풀려고 주말마다 카페에서 책을 읽어요.",
-          "parts": ["그녀는 읽어요", "책을", "카페에서", "주말마다", "스트레스를 풀려고"],
+          "parts": [
+            "그녀는 읽어요",
+            "책을",
+            "카페에서",
+            "주말마다",
+            "스트레스를 풀려고"
+          ],
           "hints": [
-            { "label": "뼈대", "text": "`read books` — 주어가 she라서 동사에 -s (`reads`)" },
-            { "label": "+ 장소", "text": "`at the cafe`" },
-            { "label": "+ 시간", "text": "`every weekend`" },
-            { "label": "+ 목적", "text": "`to relieve stress` (`to + 동사원형`)" }
+            {
+              "label": "뼈대",
+              "text": "`read books` — 주어가 she라서 동사에 -s (`reads`)"
+            },
+            {
+              "label": "+ 장소",
+              "text": "`at the cafe`"
+            },
+            {
+              "label": "+ 시간",
+              "text": "`every weekend`"
+            },
+            {
+              "label": "+ 목적",
+              "text": "`to relieve stress` (`to + 동사원형`)"
+            }
           ],
           "point": "3인칭 단수 주어(she) → 일반동사에 -s. 목적 덩어리는 문장 맨 끝에.",
           "answer": "She reads books at the cafe every weekend to relieve stress."
@@ -65,11 +89,25 @@
           "id": "day1-e2",
           "no": "유제 2",
           "ko": "그는 아무리 바빠도 항상 제시간에 점심을 먹어요.",
-          "parts": ["그는 항상 먹어요", "점심을", "제시간에", "아무리 그가 바빠도"],
+          "parts": [
+            "그는 항상 먹어요",
+            "점심을",
+            "제시간에",
+            "아무리 그가 바빠도"
+          ],
           "hints": [
-            { "label": "뼈대", "text": "`always have lunch` → he라서 `always has lunch` (빈도부사는 일반동사 앞)" },
-            { "label": "+ 시간", "text": "`on time` (제시간에)" },
-            { "label": "+ 양보", "text": "`no matter how busy he is` — `busy`만 바꿔서 응용" }
+            {
+              "label": "뼈대",
+              "text": "`always have lunch` → he라서 `always has lunch` (빈도부사는 일반동사 앞)"
+            },
+            {
+              "label": "+ 시간",
+              "text": "`on time` (제시간에)"
+            },
+            {
+              "label": "+ 양보",
+              "text": "`no matter how busy he is` — `busy`만 바꿔서 응용"
+            }
           ],
           "point": "have의 3인칭 단수는 has. `no matter how + 형용사 + 주어 + be동사` 구조는 문장 끝이나 문장 앞에 올 수 있어요.",
           "answer": "He always has lunch on time no matter how busy he is."
@@ -78,13 +116,35 @@
           "id": "day1-e3",
           "no": "유제 응용",
           "ko": "나는 잠을 깨려고 아무리 피곤해도 매일 아침 식탁에서 커피를 마십니다.",
-          "parts": ["나는 마십니다", "커피를", "식탁에서", "매일 아침", "잠을 깨려고", "아무리 내가 피곤해도"],
+          "parts": [
+            "나는 마십니다",
+            "커피를",
+            "식탁에서",
+            "매일 아침",
+            "잠을 깨려고",
+            "아무리 내가 피곤해도"
+          ],
           "hints": [
-            { "label": "뼈대", "text": "`drink coffee`" },
-            { "label": "+ 장소", "text": "`at the table`" },
-            { "label": "+ 시간", "text": "`every morning`" },
-            { "label": "+ 목적", "text": "`to wake up`" },
-            { "label": "+ 양보", "text": "`no matter how tired I am`" }
+            {
+              "label": "뼈대",
+              "text": "`drink coffee`"
+            },
+            {
+              "label": "+ 장소",
+              "text": "`at the table`"
+            },
+            {
+              "label": "+ 시간",
+              "text": "`every morning`"
+            },
+            {
+              "label": "+ 목적",
+              "text": "`to wake up`"
+            },
+            {
+              "label": "+ 양보",
+              "text": "`no matter how tired I am`"
+            }
           ],
           "point": "오늘 배운 덩어리 4개를 한 문장에 모두 붙여 보기. 목적 뒤에 양보절을 붙여요.",
           "answer": "I drink coffee at the table every morning to wake up no matter how tired I am."
@@ -95,7 +155,12 @@
           "id": "day1-w1",
           "no": 1,
           "ko": "나는 어제 7시쯤에 집에 돌아왔어요.",
-          "parts": ["나는 돌아왔어요", "집에", "7시쯤에", "어제"],
+          "parts": [
+            "나는 돌아왔어요",
+            "집에",
+            "7시쯤에",
+            "어제"
+          ],
           "hint": "`come back home` → 과거형 `came back home`, `around 7`",
           "answer": "I came back home around 7 yesterday."
         },
@@ -103,7 +168,12 @@
           "id": "day1-w2",
           "no": 2,
           "ko": "그는 매일 저녁 퇴근 후에 공원에서 걸어요.",
-          "parts": ["그는 걸어요", "공원에서", "퇴근 후에", "매일 저녁"],
+          "parts": [
+            "그는 걸어요",
+            "공원에서",
+            "퇴근 후에",
+            "매일 저녁"
+          ],
           "hint": "`walk` (he → `walks`), `in the park`, `after work`",
           "answer": "He walks in the park after work every evening."
         },
@@ -111,7 +181,11 @@
           "id": "day1-w3",
           "no": 3,
           "ko": "나는 아무리 추워도 주말 아침마다 산책을 가요.",
-          "parts": ["나는 산책을 가요", "주말 아침마다", "아무리 추워도"],
+          "parts": [
+            "나는 산책을 가요",
+            "주말 아침마다",
+            "아무리 추워도"
+          ],
           "hint": "`take a walk`, `every weekend morning`, `no matter how cold it is`",
           "answer": "I take a walk every weekend morning no matter how cold it is."
         },
@@ -119,7 +193,12 @@
           "id": "day1-w4",
           "no": 4,
           "ko": "그녀는 시험에 합격하려고 도서관에서 열심히 공부하고 있어요.",
-          "parts": ["그녀는 공부하고 있어요", "열심히", "도서관에서", "시험에 합격하려고"],
+          "parts": [
+            "그녀는 공부하고 있어요",
+            "열심히",
+            "도서관에서",
+            "시험에 합격하려고"
+          ],
           "hint": "현재진행형 `is studying`, `hard`(열심히), `at the library`, `to pass the exam`",
           "answer": "She is studying hard at the library to pass the exam."
         },
@@ -127,7 +206,12 @@
           "id": "day1-w5",
           "no": 5,
           "ko": "우리 가족은 매주 일요일 저녁에 거실에서 영화를 봐요.",
-          "parts": ["내 가족은 봐요", "영화를", "거실에서", "매주 일요일 저녁에"],
+          "parts": [
+            "내 가족은 봐요",
+            "영화를",
+            "거실에서",
+            "매주 일요일 저녁에"
+          ],
           "hint": "`watch a movie`, `in the living room`, `every Sunday evening` (가족은 단수 취급 → `watches`)",
           "answer": "My family watches a movie in the living room every Sunday evening."
         }
@@ -193,9 +277,18 @@
             "일이 끝난 후에"
           ],
           "hints": [
-            { "label": "뼈대", "text": "`have dinner` → 과거형 `had dinner`" },
-            { "label": "+ 장소", "text": "`at a restaurant near home`" },
-            { "label": "+ 시간절", "text": "`after she finished work` (`finish` → `finished`)" }
+            {
+              "label": "뼈대",
+              "text": "`have dinner` → 과거형 `had dinner`"
+            },
+            {
+              "label": "+ 장소",
+              "text": "`at a restaurant near home`"
+            },
+            {
+              "label": "+ 시간절",
+              "text": "`after she finished work` (`finish` → `finished`)"
+            }
           ],
           "point": "have의 과거형은 had, finish의 과거형은 finished. after + 주어 + 동사 형태로 시간절을 이어 줘요.",
           "answer": "She had dinner at a restaurant near home after she finished work."
@@ -211,9 +304,18 @@
             "자리에 앉기 전에"
           ],
           "hints": [
-            { "label": "뼈대", "text": "`order a hot latte` → 과거형 `ordered a hot latte`" },
-            { "label": "+ 장소", "text": "`at the counter`" },
-            { "label": "+ 시간절", "text": "`before I sat down` (`sit` → `sat`)" }
+            {
+              "label": "뼈대",
+              "text": "`order a hot latte` → 과거형 `ordered a hot latte`"
+            },
+            {
+              "label": "+ 장소",
+              "text": "`at the counter`"
+            },
+            {
+              "label": "+ 시간절",
+              "text": "`before I sat down` (`sit` → `sat`)"
+            }
           ],
           "point": "order는 규칙동사(-ed), sit은 불규칙동사(sat). before 뒤에도 주어 + 과거동사를 써요.",
           "answer": "I ordered a hot latte at the counter before I sat down."
@@ -230,9 +332,18 @@
             "날씨가 너무 추워서"
           ],
           "hints": [
-            { "label": "뼈대", "text": "`drink warm tea` → 과거형 `drank warm tea`" },
-            { "label": "+ 시간절", "text": "`when I got home last night` (`get` → `got`)" },
-            { "label": "+ 이유", "text": "`because it was so cold`" }
+            {
+              "label": "뼈대",
+              "text": "`drink warm tea` → 과거형 `drank warm tea`"
+            },
+            {
+              "label": "+ 시간절",
+              "text": "`when I got home last night` (`get` → `got`)"
+            },
+            {
+              "label": "+ 이유",
+              "text": "`because it was so cold`"
+            }
           ],
           "point": "시간절(when ~)과 이유(because ~) 두 덩어리를 함께 붙일 때, 둘 다 과거 시제(got, was)로 통일해요.",
           "answer": "I drank warm tea when I got home last night because it was so cold."
@@ -298,6 +409,258 @@
           ],
           "hint": "`rest at home` → `rested at home`, `because it was very windy yesterday`",
           "answer": "We rested at home because it was very windy yesterday."
+        }
+      ]
+    },
+    {
+      "id": "day3",
+      "day": 3,
+      "unit": "Unit 3",
+      "date": "2026-12-02",
+      "title": "미래(will · be going to) & 현재진행형 + 수단 · 동반",
+      "goal": "앞으로 할 일(will · be going to)과 지금 하는 일(현재진행형)을 뼈대로 말하고, 수단(by)과 동반(with)을 붙여 문장을 늘린다.",
+      "pattern": {
+        "ko": "나는 내일 아침에 친구와 함께 기차로 부산에 갈게요.",
+        "parts": [
+          "나는 갈게요",
+          "부산에",
+          "기차로",
+          "친구와 함께",
+          "내일 아침에"
+        ],
+        "answer": "I'll go to Busan by train with my friend tomorrow morning.",
+        "steps": [
+          {
+            "n": 1,
+            "label": "뼈대",
+            "ko": "나는 갈게요",
+            "hint": "`will + 동사원형` → `I'll go` (그 자리에서 정한 일·의지)",
+            "answer": "I'll go."
+          },
+          {
+            "n": 2,
+            "label": "+ 장소",
+            "ko": "부산에",
+            "hint": "`go to + 장소` → `go to Busan` (`go` 뒤에 `to`)",
+            "answer": "I'll go to Busan."
+          },
+          {
+            "n": 3,
+            "label": "+ 수단 · 동반",
+            "ko": "기차로 · 친구와 함께",
+            "hint": "`by train` (교통수단은 `by + 단수명사`, 관사 없이) → `with my friend` (동반은 수단 뒤)",
+            "answer": "I'll go to Busan by train with my friend."
+          },
+          {
+            "n": 4,
+            "label": "+ 시간",
+            "ko": "내일 아침에",
+            "hint": "`tomorrow morning` — 시간 덩어리는 문장 맨 끝",
+            "answer": "I'll go to Busan by train with my friend tomorrow morning."
+          }
+        ],
+        "tip": "세 가지를 구분해요. ① 지금 하고 있는 일 = 현재진행형 `be동사 + -ing` (I'm going) ② 이미 정해 둔 계획 = `be going to + 동사원형` (I'm going to visit) ③ 그 자리에서 정한 일·의지 = `will + 동사원형` (I'll go). 수단은 `by + 교통수단`(by bus · by train · by car), 동반은 `with + 사람`이고 둘 다 장소 뒤, 시간 앞에 와요."
+      },
+      "exercises": [
+        {
+          "id": "day3-e1",
+          "no": "유제 1",
+          "ko": "그는 지금 사무실에서 동료들과 함께 회의하고 있어요.",
+          "parts": [
+            "그는 회의하고 있어요",
+            "동료들과 함께",
+            "사무실에서",
+            "지금"
+          ],
+          "hints": [
+            {
+              "label": "뼈대",
+              "text": "`have a meeting` → 현재진행 `is having a meeting` (he → is)"
+            },
+            {
+              "label": "+ 동반",
+              "text": "`with his colleagues` — 동반은 목적어 바로 뒤"
+            },
+            {
+              "label": "+ 장소 · 시간",
+              "text": "`at the office now` — 장소 다음에 시간"
+            }
+          ],
+          "point": "지금 하고 있는 일은 `be동사 + -ing`. 동반 `with`는 목적어 뒤, 장소·시간은 그 뒤에 차례로 둬요.",
+          "answer": "He's having a meeting with his colleagues at the office now."
+        },
+        {
+          "id": "day3-e2",
+          "no": "유제 2",
+          "ko": "제가 내일 아침에 버스로 역까지 데려다드릴게요.",
+          "parts": [
+            "제가 데려다드릴게요",
+            "당신을 역까지",
+            "버스로",
+            "내일 아침에"
+          ],
+          "hints": [
+            {
+              "label": "뼈대",
+              "text": "`take + 사람 + to + 장소` → `take you to the station`"
+            },
+            {
+              "label": "+ 수단",
+              "text": "`by bus` — 교통수단은 관사 없이 `by + 명사`"
+            },
+            {
+              "label": "+ 시간",
+              "text": "`tomorrow morning` — 문장 끝"
+            }
+          ],
+          "point": "말하는 순간 정한 일·의지는 `will`. `take A to B`(A를 B로 데려다주다)는 사람이 먼저, 장소가 뒤예요.",
+          "answer": "I'll take you to the station by bus tomorrow morning."
+        },
+        {
+          "id": "day3-e3",
+          "no": "유제 응용",
+          "ko": "나는 지금 친구와 함께 카페에서 공부하고 있고, 이따가 버스로 집에 갈 거예요.",
+          "parts": [
+            "나는 공부하고 있어요",
+            "친구와 함께",
+            "카페에서",
+            "지금",
+            "이따가 버스로 집에 갈 거예요"
+          ],
+          "hints": [
+            {
+              "label": "뼈대",
+              "text": "`study` → 현재진행 `I'm studying`"
+            },
+            {
+              "label": "+ 동반 · 장소 · 시간",
+              "text": "`with my friend at a cafe now` — 동반 → 장소 → 시간"
+            },
+            {
+              "label": "+ 미래",
+              "text": "`, and I'm going to go home by bus later` — 이미 정한 계획은 `be going to`"
+            }
+          ],
+          "point": "지금 하는 일(현재진행형)과 앞으로 할 계획(be going to)을 `and`로 이어요. 접속사 앞뒤로 각각 주어 + 동사를 갖춰요.",
+          "answer": "I'm studying at a cafe with my friend now, and I'm going to go home by bus later."
+        }
+      ],
+      "writing": [
+        {
+          "id": "day3-w1",
+          "no": 1,
+          "ko": "나는 지금 거실에서 딸과 함께 숙제를 하고 있어요.",
+          "parts": [
+            "나는 하고 있어요",
+            "숙제를",
+            "딸과 함께",
+            "거실에서",
+            "지금"
+          ],
+          "hints": [
+            {
+              "label": "뼈대",
+              "text": "`do homework` → 현재진행 `I'm doing homework`"
+            },
+            {
+              "label": "+ 덩어리",
+              "text": "`with my daughter in the living room now` — 동반 → 장소 → 시간 순서"
+            }
+          ],
+          "point": "현재진행형은 `am/is/are + -ing`. 동반 `with`는 목적어 바로 뒤에 붙여요.",
+          "answer": "I'm doing homework with my daughter in the living room now."
+        },
+        {
+          "id": "day3-w2",
+          "no": 2,
+          "ko": "남편은 내일 아침 일찍 차로 출장을 갈 거예요.",
+          "parts": [
+            "남편은 갈 거예요",
+            "출장을",
+            "차로",
+            "내일 아침 일찍"
+          ],
+          "hints": [
+            {
+              "label": "뼈대",
+              "text": "`go on a business trip` — 남편이 주어라서 `he`로 받으면 `will go`"
+            },
+            {
+              "label": "+ 덩어리",
+              "text": "`by car early tomorrow morning` — 수단 → 시간"
+            }
+          ],
+          "point": "`will + 동사원형`은 미래 사실·예측을 말할 때. `by car`는 관사 없이 써요.",
+          "answer": "My husband will go on a business trip by car early tomorrow morning."
+        },
+        {
+          "id": "day3-w3",
+          "no": 3,
+          "ko": "우리는 이번 주말에 기차로 할머니 댁에 갈 거예요.",
+          "parts": [
+            "우리는 갈 거예요",
+            "할머니 댁에",
+            "기차로",
+            "이번 주말에"
+          ],
+          "hints": [
+            {
+              "label": "뼈대",
+              "text": "`be going to + visit my grandmother` — 이미 정해 둔 계획"
+            },
+            {
+              "label": "+ 덩어리",
+              "text": "`by train this weekend` — 수단 → 시간"
+            }
+          ],
+          "point": "이미 정해 둔 계획은 `be going to + 동사원형`. `go to 할머니 댁` 대신 `visit`을 쓰면 문장이 깔끔해요.",
+          "answer": "We're going to visit my grandmother by train this weekend."
+        },
+        {
+          "id": "day3-w4",
+          "no": 4,
+          "ko": "지금 비가 와서 나는 우산을 가지고 나갈 거예요.",
+          "parts": [
+            "나는 나갈 거예요",
+            "우산을 가지고",
+            "지금 비가 와서"
+          ],
+          "hints": [
+            {
+              "label": "뼈대",
+              "text": "`go out` → `I'm going to go out`"
+            },
+            {
+              "label": "+ 덩어리",
+              "text": "`with an umbrella because it's raining now` — 함께 가져가는 것은 `with`"
+            }
+          ],
+          "point": "`with an umbrella`는 「우산을 가지고·들고」라는 뜻. 이유는 `because`로 문장 끝에 붙여요.",
+          "answer": "I'm going to go out with an umbrella because it's raining now."
+        },
+        {
+          "id": "day3-w5",
+          "no": 5,
+          "ko": "그녀는 요즘 퇴근 후에 친구들과 함께 수영을 배우고 있어요.",
+          "parts": [
+            "그녀는 배우고 있어요",
+            "수영을",
+            "친구들과 함께",
+            "퇴근 후에",
+            "요즘"
+          ],
+          "hints": [
+            {
+              "label": "뼈대",
+              "text": "`learn to swim` → 현재진행 `She's learning to swim`"
+            },
+            {
+              "label": "+ 덩어리",
+              "text": "`with her friends after work these days` — 동반 → 시간"
+            }
+          ],
+          "point": "요즘 계속 이어지는 일도 현재진행형으로 말해요. `learn to + 동사원형`(…배우다) 어순을 기억하세요.",
+          "answer": "She's learning to swim with her friends after work these days."
         }
       ]
     }
