@@ -1,7 +1,7 @@
 {
   "app": "my-english",
   "version": 1,
-  "updatedAt": "2026-12-01T02:07:08.059Z",
+  "updatedAt": "2026-12-01T02:07:21.220Z",
   "answers": {
     "day1-e1": {
       "text": "She reads books at the cafe every weekend to relieve stress",
@@ -60,8 +60,8 @@
       "updatedAt": "2026-12-01T02:06:35.398Z"
     },
     "day2-w4": {
-      "text": "I already took the clothes",
-      "updatedAt": "2026-12-01T02:07:08.059Z"
+      "text": "I already took the clothes for tomorow",
+      "updatedAt": "2026-12-01T02:07:21.220Z"
     }
   },
   "done": {
