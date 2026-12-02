@@ -1,7 +1,7 @@
 {
   "app": "my-english",
   "version": 1,
-  "updatedAt": "2026-12-02T01:36:23.591Z",
+  "updatedAt": "2026-12-02T01:36:26.544Z",
   "answers": {
     "day1-e1": {
       "text": "She reads books at the cafe every weekend to relieve stress",
@@ -72,8 +72,8 @@
       "updatedAt": "2026-12-02T01:35:19.100Z"
     },
     "day3-e2": {
-      "text": "I will take off you un",
-      "updatedAt": "2026-12-02T01:36:23.590Z"
+      "text": "I will take off you until ",
+      "updatedAt": "2026-12-02T01:36:26.544Z"
     }
   },
   "done": {
