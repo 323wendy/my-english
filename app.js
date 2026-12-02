@@ -808,11 +808,18 @@
     cmp.textContent = '';
     /* 비교 줄이 뜨면 위쪽 모범 답안 한 줄은 겹치므로 숨겨요(cmp-only). */
     if (box && box.classList) box.classList.remove('cmp-only');
-    if (!mine || !answer) {
+    var point = (q && q.point) ? String(q.point) : '';
+    if (!answer) {
       cmp.hidden = true;
       return;
     }
-    var point = (q && q.point) ? String(q.point) : '';
+    if (!mine) {
+      /* 내 답이 비어 있으면 비교 없이 위 모범 답안 + 포인트만 보여 줘요. */
+      cmp.className = 'cmp';
+      if (point) appendPoint(cmp, point);
+      else cmp.hidden = true;
+      return;
+    }
     var d = tokenDiff(mine, answer);
     var same = d.keepMine.every(Boolean) && d.keepModel.every(Boolean);
 
@@ -838,12 +845,17 @@
       if (box && box.classList) box.classList.add('cmp-only');
     }
 
-    if (point) {
-      var note = el('p', 'cmp-point');
-      note.appendChild(el('b', '', '포인트 '));
-      note.appendChild(rich(point));
-      cmp.appendChild(note);
-    }
+    appendPoint(cmp, point);
+  }
+
+  /* 비교 영역 아래에 그 문항의 포인트를 붙여요. 포인트가 없으면 아무것도 넣지 않아요. */
+  function appendPoint(cmp, point) {
+    if (!point) return;
+    cmp.hidden = false;
+    var note = el('p', 'cmp-point');
+    cmp.appendChild(note);
+    note.appendChild(el('b', '', '포인트 '));
+    note.appendChild(rich(point));
   }
 
   function buildQuestion(day, q, kind) {
