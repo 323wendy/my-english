@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>나만의 영어 공부</title>
-<meta name="description" content="뼈대 문장에 덩어리를 붙여 영어 문장을 늘려 가는 나만의 영어 공부 노트. 달력에서 그날의 STEP 1·2를 열어 직접 써 보고 정답과 비교해요.">
+<meta name="description" content="뼈대 문장에 덩어리를 붙여 영어 문장을 늘려 가는 나만의 영어 공부 노트. 달력에서 그날의 STEP 1을 열어 직접 써 보고 정답과 비교해요.">
 <meta name="theme-color" content="#faf8fb">
 <meta name="color-scheme" content="light">
 <meta name="mobile-web-app-capable" content="yes">
@@ -117,9 +117,19 @@
         </div>
       </div>
 
-      <div class="step-nav">
+      <!-- 어제 별표 친 복습 문제 (직전 학습일에 ★ 체크한 문항) -->
+      <section class="step review-step" id="review-step" hidden aria-labelledby="review-title">
+        <div class="step-head">
+          <span class="step-badge review-badge">🔁 어제 복습</span>
+          <h2 id="review-title">어제 별표 친 복습 문제 <span class="review-count" id="review-count">(0개)</span></h2>
+          <p class="step-sub" id="review-sub">빈칸에 다시 써 봐요. 여기 쓴 답은 오늘 답안과 따로 이 기기에 저장돼요.</p>
+        </div>
+        <div class="q-list" id="review-list"></div>
+      </section>
+
+      <div class="step-nav" id="step-nav">
         <a href="#step1" class="step-link">STEP 1 <span>뼈대 확장</span></a>
-        <a href="#step2" class="step-link">STEP 2 <span id="step2-count">문장</span></a>
+        <a href="#step2" class="step-link" id="step2-link">STEP 2 <span id="step2-count">문장</span></a>
       </div>
 
       <!-- STEP 1 -->
@@ -167,7 +177,7 @@
 
       <footer class="app-foot">
         <p id="foot-sync">이 기기에 자동 저장돼요. ☁️를 연결하면 폰과 PC에서 이어서 볼 수 있어요.</p>
-        <p class="foot-ver">나만의 영어 공부 · v10</p>
+        <p class="foot-ver">나만의 영어 공부 · v11</p>
       </footer>
     </div>
   </main>

@@ -265,6 +265,26 @@ h1 {
 }
 .step-link span { font-weight: 600; color: var(--ink-3); font-size: 10.5px; }
 .step-link:active { background: #fff; }
+.step-link[hidden] { display: none; }
+
+/* ---------- 어제 별표 친 복습 문제 (Day 화면 맨 위) ---------- */
+.review-step { padding-top: 12px; }
+.review-step[hidden] { display: none; }
+.review-badge {
+  background: var(--butter);
+  color: var(--butter-ink);
+}
+.review-count {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--butter-ink);
+  letter-spacing: -.2px;
+}
+.review-card {
+  border-color: #ecd9a6;
+  background: linear-gradient(180deg, #fffdf7, #fffefc);
+}
+.review-card.filled { border-color: #dfc684; }
 
 /* ---------- 달력 (첫 화면) ---------- */
 .cal-view { padding-top: 4px; }

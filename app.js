@@ -1,6 +1,6 @@
 /* ============================================================
    나만의 영어 공부 — 화면과 저장
-   · 탭 하나에서 Day를 바꿔 가며 STEP 1·2를 풀고,
+   · 탭 하나에서 Day를 바꿔 가며 (맨 위) 어제 별표 복습 → STEP 1을 풀고,
      답안은 localStorage에 즉시 저장, 토큰을 연결하면 GitHub data/answers.json과 동기화.
    ============================================================ */
 (function () {
@@ -8,6 +8,7 @@
 
   var ANSWERS_KEY = 'my-english:answers:v1';
   var UI_KEY = 'my-english:ui:v1';
+  var REVIEW_DRAFT_KEY = 'my-english:review-drafts:v1';
   var SYNC_FILE = 'data/answers.json';
 
   /* 완료한 날에 붙일 수 있는 스티커 */
@@ -24,6 +25,9 @@
     testReveal: {},      /* 세션 동안만: 테스트 화면에서 정답을 펼쳤는지 */
     testHints: {},       /* 세션 동안만: 테스트 화면에서 힌트를 펼쳤는지 */
     testOrder: null,     /* 테스트 화면 문항 순서 (섞기 결과) */
+    reviewDrafts: {},    /* 어제 복습 칸에 쓴 초안 — answers와 섞이지 않게 따로 이 기기에만 */
+    reviewHints: {},     /* 세션 동안만: 복습 카드에서 힌트를 펼쳤는지 */
+    reviewReveal: {},    /* 세션 동안만: 복습 카드에서 정답을 펼쳤는지 */
     patternOpen: false,  /* STEP 1 확장 설명(2~4단계)을 펼쳐 두었는지 */
     view: 'calendar',    /* 'calendar' | 'day' */
     calYear: 0,          /* 달력에 보이는 달 */
@@ -176,6 +180,41 @@
     } catch (e) { /* noop */ }
   }
 
+  /* ---------- 어제 복습 초안 (답안과 분리된 로컬 저장) ---------- */
+  function loadReviewDrafts() {
+    try {
+      var d = JSON.parse(localStorage.getItem(REVIEW_DRAFT_KEY) || 'null');
+      state.reviewDrafts = (d && typeof d === 'object') ? d : {};
+    } catch (e) {
+      state.reviewDrafts = {};
+    }
+  }
+
+  var reviewDraftTimer = 0;
+  function saveReviewDrafts(now) {
+    clearTimeout(reviewDraftTimer);
+    function write() {
+      try {
+        localStorage.setItem(REVIEW_DRAFT_KEY, JSON.stringify(state.reviewDrafts));
+      } catch (e) { /* noop */ }
+    }
+    if (now) write();
+    else reviewDraftTimer = setTimeout(write, 250);
+  }
+
+  function draftKey(dayId, qid) { return 'review_' + dayId + '_' + qid; }
+
+  function getDraft(dayId, qid) {
+    var v = state.reviewDrafts[draftKey(dayId, qid)];
+    return typeof v === 'string' ? v : '';
+  }
+
+  function setDraft(dayId, qid, text) {
+    var k = draftKey(dayId, qid);
+    if (text && text.trim()) state.reviewDrafts[k] = text;
+    else delete state.reviewDrafts[k];
+  }
+
   function getAnswer(key) {
     var rec = state.doc.answers[key];
     return rec && typeof rec.text === 'string' ? rec.text : '';
@@ -243,6 +282,39 @@
       });
     });
     return out;
+  }
+
+  /* 한 Day에서 별표(★)한 문항만 [ { q, kind } ] 로 */
+  function markedOf(day) {
+    var out = [];
+    if (!day) return out;
+    (day.exercises || []).forEach(function (q) {
+      if (isMarked(q.id)) out.push({ q: q, kind: 'exercise' });
+    });
+    (day.writing || []).forEach(function (q) {
+      if (isMarked(q.id)) out.push({ q: q, kind: 'writing' });
+    });
+    return out;
+  }
+
+  /* 이 Day보다 앞선 날짜의 학습일 중 가장 가까운 Day (월요일이면 금요일) */
+  function previousStudyDay(day) {
+    if (!day) return null;
+    var cur = parseYmd(day.date);
+    if (!cur) return null;
+    var best = null;
+    var bestTime = -Infinity;
+    state.days.forEach(function (d) {
+      if (d.id === day.id) return;
+      var t = parseYmd(d.date);
+      if (!t) return;
+      var time = t.getTime();
+      if (time < cur.getTime() && time > bestTime) {
+        best = d;
+        bestTime = time;
+      }
+    });
+    return best;
   }
 
   function refreshMarkCounts() {
@@ -1054,6 +1126,174 @@
     });
   }
 
+  /* ---------- 화면 맨 위: 어제 별표 친 복습 문제 ---------- */
+  /* 직전 학습일에 ★ 체크한 문항을 빈 입력칸으로 다시 한 번 써 보게 해요.
+     여기 쓴 답은 answers(오늘 답안)에 넣지 않고 별도 로컬 초안으로만 저장합니다. */
+  function buildReviewCard(prevDay, q, idx, kind) {
+    var key = q.id;
+    var saved = getDraft(prevDay.id, key);
+
+    var card = el('article', 'q-card review-card');
+    card.dataset.key = key;
+
+    var seq = (buildReviewCard._seq = (buildReviewCard._seq || 0) + 1);
+    var hintBoxId = 'review-hint-' + seq;
+
+    var head = el('div', 'q-head');
+    var noText = (q.no != null && q.no !== '') ? String(q.no) : String(idx + 1);
+    if (kind === 'writing') noText = '응용 ' + noText;
+    var no = el('span', 'q-no', noText);
+    if (noText.length > 3) no.classList.add('wide');
+    head.appendChild(no);
+    head.appendChild(el('p', 'q-ko', q.ko || ''));
+
+    /* 여기 뜬 문항은 이미 ★ 체크된 문항이라, 누르면 체크를 풀고 목록에서 빠져요. */
+    var markBtn = el('button', 'q-mark on', '★ 체크됨');
+    markBtn.type = 'button';
+    markBtn.setAttribute('aria-pressed', 'true');
+    markBtn.setAttribute('aria-label', '복습 체크 해제: ' + (q.ko || ''));
+    markBtn.addEventListener('click', function () {
+      setMark(key, false);
+      refreshMarkCounts();
+      toast('체크를 풀었어요. 위 복습 목록에서 빠졌어요.');
+      renderReview(currentDay());
+    });
+    head.appendChild(markBtn);
+    card.appendChild(head);
+
+    if (q.parts && q.parts.length) {
+      var row = el('div', 'q-parts');
+      q.parts.forEach(function (part, i) {
+        if (i) row.appendChild(el('span', 'q-arrow', '→'));
+        row.appendChild(el('span', 'q-part', part));
+      });
+      card.appendChild(row);
+    }
+
+    var hintBox = el('div', 'q-hintbox');
+    hintBox.id = hintBoxId;
+    hintBox.hidden = true;
+    var hasHint = fillHintBox(q, hintBox);
+
+    var input = document.createElement('textarea');
+    input.className = 'answer-input';
+    input.rows = 1;
+    input.spellcheck = false;
+    input.autocapitalize = 'sentences';
+    input.placeholder = '어제 문장을 다시 써 보세요';
+    input.value = saved;
+    input.setAttribute('aria-label', (q.ko || '') + ' — 복습 답안');
+    card.appendChild(input);
+    if (saved.trim()) card.classList.add('filled');
+
+    var foot = el('div', 'q-foot');
+    var btns = el('div', 'foot-btns');
+
+    var hintBtn = null;
+    if (hasHint) {
+      hintBtn = el('button', 'answer-btn hint-btn', '힌트 보기');
+      hintBtn.type = 'button';
+      hintBtn.setAttribute('aria-expanded', 'false');
+      hintBtn.setAttribute('aria-controls', hintBoxId);
+      btns.appendChild(hintBtn);
+    }
+
+    var btn = el('button', 'answer-btn', '정답 확인');
+    btn.type = 'button';
+    btn.setAttribute('aria-expanded', 'false');
+    btns.appendChild(btn);
+    foot.appendChild(btns);
+
+    var flag = el('span', 'save-flag', saved.trim() ? '초안 저장됨' : '');
+    if (saved.trim()) flag.classList.add('saved');
+    foot.appendChild(flag);
+    card.appendChild(foot);
+
+    card.appendChild(hintBox);
+
+    var box = el('div', 'answer-box');
+    box.hidden = true;
+    box.appendChild(el('span', 'ans-label', '모범 답안'));
+    box.appendChild(el('p', 'ans-en', q.answer || ''));
+    var cmp = el('span', 'cmp');
+    cmp.hidden = true;
+    box.appendChild(cmp);
+    card.appendChild(box);
+
+    function setHints(open) {
+      if (!hintBtn) return;
+      state.reviewHints[key] = !!open;
+      hintBox.hidden = !open;
+      hintBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      hintBtn.textContent = open ? '힌트 숨기기' : '힌트 보기';
+    }
+
+    if (hintBtn) {
+      hintBtn.addEventListener('click', function () { setHints(hintBox.hidden); });
+      if (state.reviewHints[key]) setHints(true);
+    }
+
+    function setReveal(open) {
+      state.reviewReveal[key] = !!open;
+      box.hidden = !open;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? '정답 숨기기' : '정답 확인';
+      card.classList.toggle('revealed', !!open);
+      if (open) compareAnswer(input.value, cmp, q.answer);
+    }
+
+    btn.addEventListener('click', function () { setReveal(box.hidden); });
+    if (state.reviewReveal[key]) setReveal(true);
+
+    function autoGrow() {
+      input.style.height = 'auto';
+      input.style.height = Math.max(42, input.scrollHeight) + 'px';
+    }
+
+    function keepDraft(now) {
+      setDraft(prevDay.id, key, input.value);
+      saveReviewDrafts(now);
+      flag.textContent = input.value.trim() ? '초안 저장됨' : '';
+      flag.classList.toggle('saved', !!input.value.trim());
+    }
+
+    input.addEventListener('input', function () {
+      card.classList.toggle('filled', !!input.value.trim());
+      autoGrow();
+      if (!box.hidden) compareAnswer(input.value, cmp, q.answer);
+      keepDraft(false);
+    });
+
+    input.addEventListener('blur', function () { keepDraft(true); });
+
+    setTimeout(autoGrow, 0);
+    card._input = input;
+    return card;
+  }
+
+  function renderReview(day) {
+    var sec = $('review-step');
+    var list = $('review-list');
+    if (!sec || !list) return;
+
+    var prev = previousStudyDay(day);
+    var items = markedOf(prev);
+
+    list.textContent = '';
+    $('review-count').textContent = '(' + items.length + '개)';
+
+    if (!prev || !items.length) {
+      sec.hidden = true;
+      return;
+    }
+
+    $('review-sub').textContent = 'Day ' + prev.day + ' (' + fmtDate(prev.date) + ')에서 별표(★)한 문장이에요. 빈칸에 다시 써 보고, 여기 쓴 답은 오늘 답안과 따로 이 기기에 저장돼요.';
+    sec.hidden = false;
+    items.forEach(function (it, i) {
+      list.appendChild(buildReviewCard(prev, it.q, i, it.kind));
+    });
+  }
+
   /* ---------- Day 전체 그리기 ---------- */
   function renderDay() {
     var day = currentDay();
@@ -1062,6 +1302,7 @@
     $('day-summary').textContent = 'Day ' + day.day + ' · ' + day.unit + ' — ' + day.title;
     $('step1-sub').textContent = day.goal || '오늘의 뼈대 패턴을 한 덩어리씩 늘려 봐요.';
 
+    renderReview(day);
     renderPattern(day);
 
     var exList = $('exercise-list');
@@ -1073,6 +1314,11 @@
     var wrList = $('writing-list');
     wrList.textContent = '';
     var wCount = (day.writing || []).length;
+    /* STEP 2(응용 5문장)가 없는 Day는 STEP 2 섹션과 바로가기를 아예 감춰요. */
+    var step2Sec = $('step2');
+    if (step2Sec) step2Sec.hidden = !wCount;
+    var step2Link = $('step2-link');
+    if (step2Link) step2Link.hidden = !wCount;
     $('step2-title').textContent = '응용하여 쓰기 · ' + wCount + '문장';
     $('step2-count').textContent = wCount + '문장';
     (day.writing || []).forEach(function (q) {
@@ -1441,6 +1687,7 @@
   function start() {
     state.doc = loadLocal();
     loadUI();
+    loadReviewDrafts();
 
     if (window.EnglishSync) {
       window.EnglishSync.init({ onStatus: syncStatusUI });
