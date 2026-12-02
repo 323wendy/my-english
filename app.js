@@ -297,26 +297,6 @@
     return out;
   }
 
-  /* 이 Day보다 앞선 날짜의 학습일 중 가장 가까운 Day (월요일이면 금요일) */
-  function previousStudyDay(day) {
-    if (!day) return null;
-    var cur = parseYmd(day.date);
-    if (!cur) return null;
-    var best = null;
-    var bestTime = -Infinity;
-    state.days.forEach(function (d) {
-      if (d.id === day.id) return;
-      var t = parseYmd(d.date);
-      if (!t) return;
-      var time = t.getTime();
-      if (time < cur.getTime() && time > bestTime) {
-        best = d;
-        bestTime = time;
-      }
-    });
-    return best;
-  }
-
   function refreshMarkCounts() {
     var n = markedItems().length;
     var btn = $('cal-review-test');
@@ -1126,12 +1106,13 @@
     });
   }
 
-  /* ---------- 화면 맨 위: 어제 별표 친 복습 문제 ---------- */
-  /* 직전 학습일에 ★ 체크한 문항을 빈 입력칸으로 다시 한 번 써 보게 해요.
+  /* ---------- 화면 맨 위: 이전에 별표 친 복습 문제 ---------- */
+  /* 이 Day보다 앞선 날짜의 모든 학습일에서 ★ 체크한 문항을 빈 입력칸으로 다시 써 보게 해요.
+     별표를 유지하는 한 다음 날에도 계속 나오고, ☆로 풀면 다음 날부터 빠집니다.
      여기 쓴 답은 answers(오늘 답안)에 넣지 않고 별도 로컬 초안으로만 저장합니다. */
-  function buildReviewCard(prevDay, q, idx, kind) {
+  function buildReviewCard(srcDay, q, idx, kind) {
     var key = q.id;
-    var saved = getDraft(prevDay.id, key);
+    var saved = getDraft(srcDay.id, key);
 
     var card = el('article', 'q-card review-card');
     card.dataset.key = key;
@@ -1146,17 +1127,32 @@
     if (noText.length > 3) no.classList.add('wide');
     head.appendChild(no);
     head.appendChild(el('p', 'q-ko', q.ko || ''));
+    if (srcDay && srcDay.day != null) {
+      head.appendChild(el('span', 'review-src', 'Day ' + srcDay.day));
+    }
 
-    /* 여기 뜬 문항은 이미 ★ 체크된 문항이라, 누르면 체크를 풀고 목록에서 빠져요. */
+    /* 여기 뜬 문항은 이미 ★ 체크된 문항이에요.
+       눌러서 ☆로 풀어도 이 화면에서는 카드를 지우지 않고 버튼 상태만 바꿔요.
+       (잘못 눌렀을 때 그 자리에서 바로 다시 체크할 수 있게) */
     var markBtn = el('button', 'q-mark on', '★ 체크됨');
     markBtn.type = 'button';
-    markBtn.setAttribute('aria-pressed', 'true');
-    markBtn.setAttribute('aria-label', '복습 체크 해제: ' + (q.ko || ''));
+    function paintMark(marked) {
+      markBtn.textContent = marked ? '★ 체크됨' : '☆ 복습';
+      markBtn.classList.toggle('on', marked);
+      markBtn.setAttribute('aria-pressed', marked ? 'true' : 'false');
+      markBtn.setAttribute('aria-label', (marked ? '복습 체크 해제' : '복습 체크') + ': ' + (q.ko || ''));
+      card.classList.toggle('review-off', !marked);
+    }
+    paintMark(isMarked(key));
     markBtn.addEventListener('click', function () {
-      setMark(key, false);
+      var next = !isMarked(key);
+      setMark(key, next);
+      paintMark(next);
       refreshMarkCounts();
-      toast('체크를 풀었어요. 위 복습 목록에서 빠졌어요.');
-      renderReview(currentDay());
+      updateReviewCount();
+      toast(next
+        ? '다시 체크했어요. 다음 날에도 복습 목록에 나와요.'
+        : '체크를 풀었어요. 이 화면에서는 그대로 두고, 다음 날부터는 나오지 않아요.');
     });
     head.appendChild(markBtn);
     card.appendChild(head);
@@ -1180,7 +1176,7 @@
     input.rows = 1;
     input.spellcheck = false;
     input.autocapitalize = 'sentences';
-    input.placeholder = '어제 문장을 다시 써 보세요';
+    input.placeholder = '배운 문장을 다시 써 보세요';
     input.value = saved;
     input.setAttribute('aria-label', (q.ko || '') + ' — 복습 답안');
     card.appendChild(input);
@@ -1251,7 +1247,7 @@
     }
 
     function keepDraft(now) {
-      setDraft(prevDay.id, key, input.value);
+      setDraft(srcDay.id, key, input.value);
       saveReviewDrafts(now);
       flag.textContent = input.value.trim() ? '초안 저장됨' : '';
       flag.classList.toggle('saved', !!input.value.trim());
@@ -1271,27 +1267,76 @@
     return card;
   }
 
+  /* 이 Day보다 앞선 날짜의 학습일 전부에서 별표(★)한 문항을 모아요.
+     Day 2에서 체크한 문장은 Day 3에서도, 별표를 유지하면 Day 4에서도 계속 나옵니다. */
+  function reviewItemsFor(day) {
+    var out = [];
+    if (!day) return out;
+    var cur = parseYmd(day.date);
+    if (!cur) return out;
+    var curTime = cur.getTime();
+    state.days.forEach(function (d) {
+      var t = parseYmd(d.date);
+      if (!t || t.getTime() >= curTime) return;
+      markedOf(d).forEach(function (it) {
+        out.push({ day: d, q: it.q, kind: it.kind });
+      });
+    });
+    /* Day가 앞선 것부터 차례로 — 배운 순서대로 다시 써 봐요. */
+    out.sort(function (a, b) {
+      var ta = parseYmd(a.day.date), tb = parseYmd(b.day.date);
+      return (ta ? ta.getTime() : 0) - (tb ? tb.getTime() : 0);
+    });
+    return out;
+  }
+
+  /* 헤더 개수: 모두 체크면 (N개), 일부를 풀었으면 (M/N개) */
+  function updateReviewCount() {
+    var list = $('review-list');
+    var countEl = $('review-count');
+    if (!list || !countEl) return;
+    var total = list.children.length;
+    var checked = 0;
+    for (var i = 0; i < total; i++) {
+      var k = list.children[i].dataset && list.children[i].dataset.key;
+      if (k && isMarked(k)) checked++;
+    }
+    if (!total) countEl.textContent = '(0개)';
+    else if (checked === total) countEl.textContent = '(' + total + '개)';
+    else countEl.textContent = '(' + checked + '/' + total + '개)';
+  }
+
   function renderReview(day) {
     var sec = $('review-step');
     var list = $('review-list');
     if (!sec || !list) return;
 
-    var prev = previousStudyDay(day);
-    var items = markedOf(prev);
+    var items = reviewItemsFor(day);
 
     list.textContent = '';
-    $('review-count').textContent = '(' + items.length + '개)';
 
-    if (!prev || !items.length) {
+    if (!items.length) {
+      $('review-count').textContent = '(0개)';
       sec.hidden = true;
       return;
     }
 
-    $('review-sub').textContent = 'Day ' + prev.day + ' (' + fmtDate(prev.date) + ')에서 별표(★)한 문장이에요. 빈칸에 다시 써 보고, 여기 쓴 답은 오늘 답안과 따로 이 기기에 저장돼요.';
+    var dayLabels = [];
+    items.forEach(function (it) {
+      var label = 'Day ' + it.day.day;
+      if (dayLabels.indexOf(label) < 0) dayLabels.push(label);
+    });
+    $('review-sub').textContent = (dayLabels.length === 1
+        ? dayLabels[0] + ' (' + fmtDate(items[0].day.date) + ')에서 별표(★)한 문장이에요.'
+        : '이전 학습일(' + dayLabels.join(' · ') + ')에서 별표(★)한 문장이에요.')
+      + ' 빈칸에 다시 써 보고, 여기 쓴 답은 오늘 답안과 따로 이 기기에 저장돼요.'
+      + ' 체크를 풀면 다음 날부터 목록에서 빠져요.';
+
     sec.hidden = false;
     items.forEach(function (it, i) {
-      list.appendChild(buildReviewCard(prev, it.q, i, it.kind));
+      list.appendChild(buildReviewCard(it.day, it.q, i, it.kind));
     });
+    updateReviewCount();
   }
 
   /* ---------- Day 전체 그리기 ---------- */

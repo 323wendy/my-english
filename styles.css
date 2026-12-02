@@ -285,6 +285,26 @@ h1 {
   background: linear-gradient(180deg, #fffdf7, #fffefc);
 }
 .review-card.filled { border-color: #dfc684; }
+/* 체크를 풀어도 화면에서 사라지지 않고, 조금 흐리게만 보여요. */
+.review-card.review-off { background: #fff; opacity: .78; }
+/* 어느 Day에서 별표한 문장인지 알려 주는 작은 배지 */
+.review-src {
+  flex: none;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  height: 21px;
+  padding: 0 6px;
+  margin-right: 4px;
+  border: 1px solid #ecd9a6;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, .9);
+  color: var(--butter-ink);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: -.2px;
+  white-space: nowrap;
+}
 
 /* ---------- 달력 (첫 화면) ---------- */
 .cal-view { padding-top: 4px; }
