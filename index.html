@@ -117,6 +117,16 @@
         </div>
       </div>
 
+      <!-- 오늘의 강의 영상 (data/days.json에 videoUrl이 있는 Day에만 보여요) -->
+      <a class="video-card" id="video-card" href="#" target="_blank" rel="noopener" hidden>
+        <span class="video-play" aria-hidden="true">▶</span>
+        <span class="video-body">
+          <span class="video-eyebrow">🎬 오늘의 강의 보기</span>
+          <span class="video-title" id="video-title">오늘의 강의</span>
+        </span>
+        <span class="video-dur" id="video-meta" hidden></span>
+      </a>
+
       <!-- 이전에 별표 친 복습 문제 (오늘보다 앞선 모든 학습일의 ★ 체크 문항) -->
       <section class="step review-step" id="review-step" hidden aria-labelledby="review-title">
         <div class="step-head">
@@ -128,7 +138,7 @@
       </section>
 
       <div class="step-nav" id="step-nav">
-        <a href="#step1" class="step-link">STEP 1 <span>뼈대 확장</span></a>
+        <a href="#step1" class="step-link">STEP 1 <span id="step1-link-sub">뼈대 확장</span></a>
         <a href="#step2" class="step-link" id="step2-link">STEP 2 <span id="step2-count">문장</span></a>
       </div>
 
@@ -140,7 +150,7 @@
           <p class="step-sub" id="step1-sub">오늘의 뼈대 패턴을 한 덩어리씩 늘려 봐요.</p>
         </div>
 
-        <article class="pattern-card" id="pattern-card" aria-label="오늘의 뼈대 패턴"></article>
+        <article class="pattern-card" id="pattern-card" aria-label="오늘의 뼈대 패턴" hidden></article>
 
         <h3 class="list-title">직접 만들어 보기 <small>힌트·정답은 버튼을 눌러야 보여요</small></h3>
         <div class="q-list" id="exercise-list"></div>
@@ -177,7 +187,7 @@
 
       <footer class="app-foot">
         <p id="foot-sync">이 기기에 자동 저장돼요. ☁️를 연결하면 폰과 PC에서 이어서 볼 수 있어요.</p>
-        <p class="foot-ver">나만의 영어 공부 · v15</p>
+        <p class="foot-ver">나만의 영어 공부 · v16</p>
       </footer>
     </div>
   </main>

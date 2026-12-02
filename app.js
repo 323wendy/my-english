@@ -615,18 +615,56 @@
     return li;
   }
 
+  /* 뼈대 패턴이 없는 Day(소리튜닝 등)는 패턴 카드를 감추고 문항부터 보여줘요. */
+  function hasPattern(day) {
+    var p = (day && day.pattern) || {};
+    return !!(String(p.ko || '').trim() || String(p.answer || '').trim()
+      || (p.steps && p.steps.length) || (p.parts && p.parts.length));
+  }
+
+  /* 오늘의 강의 영상 배너 — day.videoUrl이 있을 때만 학습 맨 위에 보여요. */
+  function renderVideo(day) {
+    var card = $('video-card');
+    if (!card) return;
+    var url = day.videoUrl ? String(day.videoUrl).trim() : '';
+    if (!url) {
+      card.hidden = true;
+      card.setAttribute('href', '#');
+      return;
+    }
+    card.setAttribute('href', url);
+    $('video-title').textContent = day.videoTitle || ('Day ' + day.day + ' 강의');
+    var meta = $('video-meta');
+    var dur = day.videoDuration ? String(day.videoDuration).trim() : '';
+    if (meta) {
+      meta.hidden = !dur;
+      meta.textContent = dur ? '⏱ ' + dur : '';
+    }
+    card.hidden = false;
+  }
+
   function renderPattern(day) {
     var card = $('pattern-card');
+    if (!card) return;
     card.textContent = '';
+
+    if (!hasPattern(day)) {
+      card.hidden = true;
+      return;
+    }
+    card.hidden = false;
+
     var p = day.pattern || {};
     var steps = p.steps || [];
 
     card.appendChild(el('span', 'pattern-label', '오늘의 뼈대 패턴'));
     card.appendChild(el('p', 'pattern-ko', p.ko || ''));
 
-    var parts = el('div', 'parts-row');
-    (p.parts || []).forEach(function (part) { parts.appendChild(el('span', 'part', part)); });
-    card.appendChild(parts);
+    if (p.parts && p.parts.length) {
+      var parts = el('div', 'parts-row');
+      p.parts.forEach(function (part) { parts.appendChild(el('span', 'part', part)); });
+      card.appendChild(parts);
+    }
 
     if (p.answer) {
       var ans = el('p', 'pattern-answer');
@@ -1475,8 +1513,16 @@
     if (!day) return;
 
     $('day-summary').textContent = 'Day ' + day.day + ' · ' + day.unit + ' — ' + day.title;
-    $('step1-sub').textContent = day.goal || '오늘의 뼈대 패턴을 한 덩어리씩 늘려 봐요.';
 
+    var patterned = hasPattern(day);
+    $('step1-title').textContent = patterned ? '뼈대 문장에서 확장 문장으로' : '오늘 배운 문장 연습';
+    $('step1-sub').textContent = day.goal || (patterned
+      ? '오늘의 뼈대 패턴을 한 덩어리씩 늘려 봐요.'
+      : '강의에서 배운 문장을 직접 써 봐요.');
+    var step1LinkSub = $('step1-link-sub');
+    if (step1LinkSub) step1LinkSub.textContent = patterned ? '뼈대 확장' : '문장 연습';
+
+    renderVideo(day);
     renderReview(day);
     renderPattern(day);
 

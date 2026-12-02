@@ -245,6 +245,82 @@ h1 {
 }
 .bar > i.full { background: linear-gradient(90deg, #8fd0b0, #4a9473); }
 
+/* ---------- 오늘의 강의 영상 배너 (Day 화면 맨 위) ---------- */
+.video-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border: 1px solid #efd6cf;
+  border-radius: 15px;
+  background: linear-gradient(180deg, #fff8f5 0%, #fffdfc 70%);
+  box-shadow: var(--shadow-card);
+  color: var(--ink);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.video-card:active { transform: translateY(1px); background: #fff; }
+.video-card[hidden] { display: none; }
+
+.video-play {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding-left: 2px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #f3a08f, #d9705f);
+  color: #fff;
+  font-size: 13px;
+  line-height: 1;
+  box-shadow: 0 4px 10px -4px rgba(185, 92, 75, .55);
+}
+
+.video-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.video-eyebrow {
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .3px;
+  color: var(--rose-ink);
+}
+.video-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: -.35px;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.video-dur {
+  flex: none;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  height: 21px;
+  padding: 0 7px;
+  border: 1px solid #f0d9d2;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, .9);
+  color: var(--rose-ink);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: -.2px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.video-dur[hidden] { display: none; }
+
 /* ---------- STEP 바로가기 ---------- */
 .step-nav { display: flex; gap: 6px; margin-top: 6px; }
 .step-link {
@@ -618,6 +694,7 @@ main { padding: 0 16px; }
     linear-gradient(180deg, #fdfbff 0%, #ffffff 46%);
   box-shadow: var(--shadow-card);
 }
+.pattern-card[hidden] { display: none; }
 
 .pattern-label {
   display: inline-block;
