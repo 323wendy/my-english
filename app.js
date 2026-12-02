@@ -804,7 +804,10 @@
      그 문항의 포인트(q.point)를 아래에 붙여요. 판정·평가 문구는 넣지 않습니다. */
   function compareAnswer(text, cmp, answer, q) {
     var mine = String(text || '').trim();
+    var box = cmp.parentNode;
     cmp.textContent = '';
+    /* 비교 줄이 뜨면 위쪽 모범 답안 한 줄은 겹치므로 숨겨요(cmp-only). */
+    if (box && box.classList) box.classList.remove('cmp-only');
     if (!mine || !answer) {
       cmp.hidden = true;
       return;
@@ -832,6 +835,7 @@
       legend.appendChild(el('span', 'ct-miss', '밑줄'));
       legend.appendChild(document.createTextNode(' 모범 답안에만'));
       cmp.appendChild(legend);
+      if (box && box.classList) box.classList.add('cmp-only');
     }
 
     if (point) {

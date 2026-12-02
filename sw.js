@@ -2,7 +2,7 @@
    · 화면(HTML)·코드(CSS/JS)와 학습 내용(data/days.json)은 네트워크 우선 —
      새 버전이 새로고침에 바로, 그리고 서로 어긋나지 않고 반영됩니다.
    · 그 밖의 그림·아이콘은 캐시 우선. 온라인이 안 되면 캐시로 동작합니다. */
-const CACHE = 'english-v13';
+const CACHE = 'english-v14';
 const SHELL = [
   './',
   './index.html',

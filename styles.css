@@ -1042,6 +1042,9 @@ textarea.answer-input { font-family: inherit; }
   overflow-wrap: anywhere;
 }
 /* 낱말 단위 정답 비교 — 내 답 / 모범 답안 두 줄 */
+/* 비교가 뜨면 위쪽 모범 답안 줄은 숨겨 중복을 없애요. */
+.answer-box.cmp-only .ans-label,
+.answer-box.cmp-only .ans-en { display: none; }
 .cmp {
   display: block;
   margin-top: 6px;
