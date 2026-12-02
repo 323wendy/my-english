@@ -1041,18 +1041,91 @@ textarea.answer-input { font-family: inherit; }
   letter-spacing: -.15px;
   overflow-wrap: anywhere;
 }
+/* 낱말 단위 정답 비교 — 내 답 / 모범 답안 두 줄 */
 .cmp {
-  display: inline-block;
-  margin-top: 4px;
-  padding: 2px 7px;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, .72);
-  font-size: 9.8px;
-  font-weight: 800;
+  display: block;
+  margin-top: 6px;
+  padding: 5px 7px 6px;
+  border-radius: 8px;
+  border: 1px solid #d9ece2;
+  background: rgba(255, 255, 255, .82);
+  color: #2c5a45;
+}
+.cmp.diff { border-color: #e6ded2; background: #fffdf9; }
+.cmp[hidden] { display: none; }
+
+.cmp-row {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 5px;
+  align-items: start;
+}
+.cmp-row + .cmp-row { margin-top: 3px; }
+.cmp-tag {
+  padding-top: 1px;
+  font-size: 8.6px;
+  font-weight: 900;
+  letter-spacing: .3px;
+  line-height: 1.5;
+  color: #8a9d94;
+  word-break: keep-all;
+}
+.cmp-line {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -.1px;
+  color: #2c5a45;
+  overflow-wrap: anywhere;
+}
+/* 취소선 = 내 답에만 있는 낱말(빼도 되는 말) */
+.cmp .ct-extra {
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+  color: #c07361;
+}
+/* 밑줄 = 모범 답안에만 있는 낱말(내 답에 빠진 말) */
+.cmp .ct-miss {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 2px;
+  color: #1d7a53;
+  font-weight: 900;
+}
+.cmp-legend {
+  margin: 5px 0 0;
+  font-size: 8.6px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #93a49b;
+}
+.cmp-point {
+  margin: 6px 0 0;
+  padding-top: 5px;
+  border-top: 1px dashed #d9ece2;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #37604e;
+}
+.cmp-point b {
+  margin-right: 2px;
+  font-size: 8.6px;
+  font-weight: 900;
+  letter-spacing: .4px;
   color: var(--mint-ink);
 }
-.cmp.diff { color: var(--peach-ink); background: rgba(255, 255, 255, .8); }
-.cmp[hidden] { display: none; }
+.cmp-point code {
+  padding: 1px 4px;
+  border-radius: 5px;
+  background: #eef6f1;
+  color: #2f6a52;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .93em;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
 
 /* ---------- 완료 ---------- */
 .finish-card {

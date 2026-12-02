@@ -716,16 +716,130 @@
     return hasHint;
   }
 
-  function compareAnswer(text, cmp, answer) {
+  /* ---------- 정답 비교: 낱말 단위 ---------- */
+  /* 비교할 때 같은 것으로 보는 축약형. `I'll` = `I will`, `he's` = `he is`처럼 펼쳐요. */
+  var CONTRACTIONS = [
+    [/\bwon't\b/g, 'will not'],
+    [/\bcan't\b/g, 'can not'],
+    [/\bcannot\b/g, 'can not'],
+    [/\bshan't\b/g, 'shall not'],
+    [/(\w)n't\b/g, '$1 not'],
+    [/(\w+)'ll\b/g, '$1 will'],
+    [/(\w+)'m\b/g, '$1 am'],
+    [/(\w+)'re\b/g, '$1 are'],
+    [/(\w+)'ve\b/g, '$1 have'],
+    [/(\w+)'d\b/g, '$1 would'],
+    [/(\w+)'s\b/g, '$1 is']
+  ];
+
+  /* 문장 → 비교용 낱말 배열 (소문자·구두점 제거·축약형 펼치기) */
+  function compareTokens(s) {
+    var t = String(s || '')
+      .replace(/[’‘`´]/g, "'")
+      .toLowerCase()
+      .replace(/[.!?,;:"“”()\[\]]/g, ' ');
+    CONTRACTIONS.forEach(function (pair) { t = t.replace(pair[0], pair[1]); });
+    t = t.replace(/[^a-z0-9'\s]/g, ' ').replace(/'/g, ' ').replace(/\s+/g, ' ').trim();
+    return t ? t.split(' ') : [];
+  }
+
+  /* 두 낱말 배열의 최장 공통 부분(LCS)을 찾아, 어느 낱말이 짝을 찾았는지 표시해요. */
+  function tokenDiff(mine, model) {
+    var a = compareTokens(mine);
+    var b = compareTokens(model);
+    var n = a.length, m = b.length;
+    var dp = [];
+    for (var i = 0; i <= n; i++) {
+      dp.push(new Array(m + 1));
+      for (var j = 0; j <= m; j++) dp[i][j] = 0;
+    }
+    for (i = n - 1; i >= 0; i--) {
+      for (j = m - 1; j >= 0; j--) {
+        dp[i][j] = a[i] === b[j]
+          ? dp[i + 1][j + 1] + 1
+          : Math.max(dp[i + 1][j], dp[i][j + 1]);
+      }
+    }
+    var keepA = [], keepB = [];
+    for (i = 0; i < n; i++) keepA.push(false);
+    for (j = 0; j < m; j++) keepB.push(false);
+    i = 0; j = 0;
+    while (i < n && j < m) {
+      if (a[i] === b[j]) {
+        keepA[i] = true;
+        keepB[j] = true;
+        i++; j++;
+      } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+        i++;
+      } else {
+        j++;
+      }
+    }
+    return { mine: a, model: b, keepMine: keepA, keepModel: keepB };
+  }
+
+  /* 비교 줄에 보이는 꼴: 비교용으로 소문자로 바꿔 둔 낱말을 읽기 좋게 되돌려요. */
+  function showToken(t, i) {
+    if (t === 'i') return 'I';
+    if (!i && t) return t.charAt(0).toUpperCase() + t.slice(1);
+    return t;
+  }
+
+  /* 한 줄(내 답 / 모범 답안). 짝을 못 찾은 낱말만 표시해요. */
+  function cmpRow(label, tokens, keep, markCls) {
+    var row = el('div', 'cmp-row');
+    row.appendChild(el('span', 'cmp-tag', label));
+    var line = el('p', 'cmp-line');
+    tokens.forEach(function (t, i) {
+      if (i) line.appendChild(document.createTextNode(' '));
+      var word = showToken(t, i);
+      if (keep[i]) line.appendChild(document.createTextNode(word));
+      else line.appendChild(el('span', markCls, word));
+    });
+    row.appendChild(line);
+    return row;
+  }
+
+  /* 정답을 펼쳤을 때: 내 답과 모범 답안에서 서로 다른 낱말을 짚어 주고,
+     그 문항의 포인트(q.point)를 아래에 붙여요. 판정·평가 문구는 넣지 않습니다. */
+  function compareAnswer(text, cmp, answer, q) {
     var mine = String(text || '').trim();
+    cmp.textContent = '';
     if (!mine || !answer) {
       cmp.hidden = true;
       return;
     }
-    var same = normalizeSentence(mine) === normalizeSentence(answer);
+    var point = (q && q.point) ? String(q.point) : '';
+    var d = tokenDiff(mine, answer);
+    var same = d.keepMine.every(Boolean) && d.keepModel.every(Boolean);
+
+    if (same && !point) {
+      cmp.hidden = true;
+      return;
+    }
+
     cmp.hidden = false;
     cmp.className = 'cmp' + (same ? '' : ' diff');
-    cmp.textContent = same ? '내 답안과 같아요 ✓' : '표현이 조금 달라요 · 뜻이 통하면 괜찮아요';
+
+    if (!same) {
+      /* 취소선 = 내 답에만 있는 낱말(빼도 되는 말)
+         밑줄   = 모범 답안에만 있는 낱말(빠뜨린 말) */
+      cmp.appendChild(cmpRow('내 답', d.mine, d.keepMine, 'ct-extra'));
+      cmp.appendChild(cmpRow('모범 답안', d.model, d.keepModel, 'ct-miss'));
+      var legend = el('p', 'cmp-legend');
+      legend.appendChild(el('span', 'ct-extra', '취소선'));
+      legend.appendChild(document.createTextNode(' 내 답에만 · '));
+      legend.appendChild(el('span', 'ct-miss', '밑줄'));
+      legend.appendChild(document.createTextNode(' 모범 답안에만'));
+      cmp.appendChild(legend);
+    }
+
+    if (point) {
+      var note = el('p', 'cmp-point');
+      note.appendChild(el('b', '', '포인트 '));
+      note.appendChild(rich(point));
+      cmp.appendChild(note);
+    }
   }
 
   function buildQuestion(day, q, kind) {
@@ -824,13 +938,13 @@
     var ansLabel = el('span', 'ans-label', '모범 답안');
     box.appendChild(ansLabel);
     box.appendChild(el('p', 'ans-en', q.answer || ''));
-    var cmp = el('span', 'cmp');
+    var cmp = el('div', 'cmp');
     cmp.hidden = true;
     box.appendChild(cmp);
     card.appendChild(box);
 
     function syncCompare() {
-      compareAnswer(input.value, cmp, q.answer);
+      compareAnswer(input.value, cmp, q.answer, q);
     }
 
     function setHints(open) {
@@ -1004,7 +1118,7 @@
     box.hidden = true;
     box.appendChild(el('span', 'ans-label', '모범 답안'));
     box.appendChild(el('p', 'ans-en', q.answer || ''));
-    var cmp = el('span', 'cmp');
+    var cmp = el('div', 'cmp');
     cmp.hidden = true;
     box.appendChild(cmp);
     card.appendChild(box);
@@ -1029,7 +1143,7 @@
       box.hidden = !open;
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       btn.textContent = open ? '정답 숨기기' : '정답 확인';
-      if (open) compareAnswer(input.value, cmp, q.answer);
+      if (open) compareAnswer(input.value, cmp, q.answer, q);
     }
 
     btn.addEventListener('click', function () {
@@ -1047,7 +1161,7 @@
       state.testAnswers[key] = input.value;
       card.classList.toggle('filled', !!input.value.trim());
       autoGrow();
-      if (!box.hidden) compareAnswer(input.value, cmp, q.answer);
+      if (!box.hidden) compareAnswer(input.value, cmp, q.answer, q);
     });
 
     setTimeout(autoGrow, 0);
@@ -1211,7 +1325,7 @@
     box.hidden = true;
     box.appendChild(el('span', 'ans-label', '모범 답안'));
     box.appendChild(el('p', 'ans-en', q.answer || ''));
-    var cmp = el('span', 'cmp');
+    var cmp = el('div', 'cmp');
     cmp.hidden = true;
     box.appendChild(cmp);
     card.appendChild(box);
@@ -1235,7 +1349,7 @@
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       btn.textContent = open ? '정답 숨기기' : '정답 확인';
       card.classList.toggle('revealed', !!open);
-      if (open) compareAnswer(input.value, cmp, q.answer);
+      if (open) compareAnswer(input.value, cmp, q.answer, q);
     }
 
     btn.addEventListener('click', function () { setReveal(box.hidden); });
@@ -1256,7 +1370,7 @@
     input.addEventListener('input', function () {
       card.classList.toggle('filled', !!input.value.trim());
       autoGrow();
-      if (!box.hidden) compareAnswer(input.value, cmp, q.answer);
+      if (!box.hidden) compareAnswer(input.value, cmp, q.answer, q);
       keepDraft(false);
     });
 
