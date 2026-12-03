@@ -1,7 +1,7 @@
 {
   "app": "my-english",
   "version": 1,
-  "updatedAt": "2026-12-03T01:35:26.083Z",
+  "updatedAt": "2026-12-03T01:35:34.684Z",
   "answers": {
     "day1-e1": {
       "text": "She reads books at the cafe every weekend to relieve stress",
@@ -88,8 +88,8 @@
       "updatedAt": "2026-12-03T01:34:58.939Z"
     },
     "st-day1-3": {
-      "text": "was it amaizing?",
-      "updatedAt": "2026-12-03T01:35:26.083Z"
+      "text": "was that amaizing?",
+      "updatedAt": "2026-12-03T01:35:34.684Z"
     }
   },
   "done": {
