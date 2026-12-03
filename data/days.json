@@ -1,6 +1,6 @@
 {
-  "version": 3,
-  "updatedAt": "2026-12-03",
+  "version": 4,
+  "updatedAt": "2026-12-04",
   "source": "매일 영어 학습 (문장확장 Unit 1~3 + 주아쌤 소리튜닝 Day 1~)",
   "days": [
     {
@@ -644,6 +644,123 @@
           ],
           "point": "`you know` 같은 필러는 생각을 버티는 소리라 힘을 빼고, 인용한 뒤의 핵심어(`nervous`)에 힘을 실어요.",
           "answer": "I was like, so nervous."
+        }
+      ]
+    },
+    {
+      "id": "day5",
+      "day": 5,
+      "unit": "주아쌤 소리튜닝 100일",
+      "date": "2026-12-04",
+      "title": "소리튜닝 Day 2 · 나이 묻고 답하기 — h 발성 · gonna 축약 · not even 연음",
+      "goal": "h를 숨으로 터뜨려 '하우'를 만들고 how old는 w로 붙여 '하월드', gonna와 not even은 기능어처럼 뭉개서 나이를 묻고 답하는 네 문장을 말한다.",
+      "videoUrl": "https://www.youtube.com/watch?v=wHf-qqQ978c&list=PLJv1Fpdyo3rb1igDgMGZnSJUprVb9MtmU&index=4",
+      "videoTitle": "영어 소리튜닝 프로젝트 Day 2 (New Version)",
+      "videoDuration": "20:16",
+      "exercises": [
+        {
+          "id": "st-day2-1",
+          "no": "문장 1",
+          "ko": "너 몇 살이야?",
+          "hints": [
+            {
+              "label": "발성",
+              "text": "`h`는 목을 조이지 말고 숨을 '하' 하고 터뜨려요. 달리기 한 뒤 숨을 몰아쉬는 그 소리에요. 배가 살짝 들어갔다 나오는 정도면 돼요."
+            },
+            {
+              "label": "이중모음",
+              "text": "`how`는 '하'에서 멈추지 말고 '하우'까지 — '아'에서 '우'로 입모양이 변해야 해요. 대부분 '하'만 내고 끝내요."
+            },
+            {
+              "label": "연음",
+              "text": "'아우'로 끝난 모음 뒤에 또 모음이 오면 `w`가 숨어 있어요. 그래서 `how old`는 '하우 올드'가 아니라 '하월드'처럼 붙어요."
+            },
+            {
+              "label": "기능어",
+              "text": "`are you`는 힘 빼고 '슈아'(r이 섞인 소리)로 뭉개요. '아-유'를 또박또박 하지 않아요."
+            },
+            {
+              "label": "강세",
+              "text": "`how`와 `old`가 둘 다 내용어라 둘 다 뱉어요. 어느 쪽을 더 뱉을지는 본인이 정하면 되고, 강의에서는 `how`를 세게 시작했어요."
+            }
+          ],
+          "point": "h는 지르는 소리가 아니라 숨을 터뜨리는 소리예요. `how old`가 '하월드'로 붙으면 뒤의 `old`에 힘이 자연스럽게 실려요. `you`는 '유'가 아니라 '여·야'에 가깝게 흘려요.",
+          "answer": "How old are you?"
+        },
+        {
+          "id": "st-day2-2",
+          "no": "문장 2",
+          "ko": "나는 스무 살이 될 거야. (생일이 아직 안 지나 스무 살이 아닐 때)",
+          "hints": [
+            {
+              "label": "축약",
+              "text": "`I'm going to`를 또박또박 말하지 않고 `I'm gonna`로 뭉개요. `I'm`은 m만 남아 '음·암'처럼 들려요."
+            },
+            {
+              "label": "기능어",
+              "text": "`gonna`와 `be`는 기능어라 아주 빠르고 힘없이 '거너 비'로 지나가요."
+            },
+            {
+              "label": "내용어",
+              "text": "`twenty`가 이 문장의 주인공 — '트웬티'를 다 터뜨리지 말고 `twen-`에 힘을 주고 `-ty`는 가볍게 눌러요."
+            },
+            {
+              "label": "표현",
+              "text": "아직 그 나이가 아니고 곧 될 때는 `I'm twenty`가 아니라 `I'm gonna be twenty`라고 해요. 생일이 11~12월이라 아직 안 됐을 때 자주 써요."
+            }
+          ],
+          "point": "`gonna be`는 한 덩어리로 굴려 '암거나 비'처럼 들려요. 뒤에 나이·신분을 붙여 '곧 ~가 될 거야'라는 뜻으로 써요.",
+          "answer": "I'm gonna be twenty."
+        },
+        {
+          "id": "st-day2-3",
+          "no": "문장 3",
+          "ko": "너 아직 스무 살도 안 됐잖아.",
+          "hints": [
+            {
+              "label": "연음",
+              "text": "`not even`은 '낫 이븐'이 아니라 '나리븐' — t가 부드러운 l 소리처럼 n에 붙어요. n과 t는 혀끝 위치가 같아서 그래요."
+            },
+            {
+              "label": "발음",
+              "text": "`even`의 n은 혀끝을 윗잇몸에 붙인 채 코로 울리는 비음이에요. 한국어 '은' 느낌을 살짝 넣어요."
+            },
+            {
+              "label": "축약",
+              "text": "`you're`는 `your`와 소리가 같아요. '유어'를 또박또박 하지 말고 '여·요'로 흘려요."
+            },
+            {
+              "label": "강세",
+              "text": "`twenty`를 확실히 뱉고 `not even`은 빠르게 — '아직 그것도 안 됐다'는 놀람을 얹어요."
+            }
+          ],
+          "point": "`not even`은 '~조차 아니다'라는 뜻이에요. 아직 그 정도에도 못 미친다고 놀라거나 강조할 때 쓰고, 기능어는 뭉개고 `twenty`만 살려요.",
+          "answer": "You're not even twenty."
+        },
+        {
+          "id": "st-day2-4",
+          "no": "문장 4",
+          "ko": "그때 몇 살이었어?",
+          "hints": [
+            {
+              "label": "표현",
+              "text": "지난 일이라 `are`가 아니라 `were`를 써요 (`you`의 과거는 `were`)."
+            },
+            {
+              "label": "기능어",
+              "text": "`were`는 기능어라 '워' 정도로 약하게, `you`도 '여'로 흘려요."
+            },
+            {
+              "label": "억양",
+              "text": "의문사가 앞에 오는 질문은 끝을 올리지 않고 내려요. `how`를 높게 시작해 끝을 떨어뜨려요."
+            },
+            {
+              "label": "연음",
+              "text": "`how old`는 여전히 '하월드', `were you`는 '워여'처럼 붙어요."
+            }
+          ],
+          "point": "`How old are you?`의 과거형이 `How old were you?`예요. '막 몇 살이었어?'처럼 지난 일을 물을 때 써요.",
+          "answer": "How old were you?"
         }
       ]
     }
