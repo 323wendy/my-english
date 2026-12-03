@@ -1,7 +1,7 @@
 {
   "app": "my-english",
   "version": 1,
-  "updatedAt": "2026-12-03T01:34:37.584Z",
+  "updatedAt": "2026-12-03T01:34:52.352Z",
   "answers": {
     "day1-e1": {
       "text": "She reads books at the cafe every weekend to relieve stress",
@@ -82,6 +82,10 @@
     "st-day1-1": {
       "text": "and you got to speak at the UN",
       "updatedAt": "2026-12-03T01:34:37.584Z"
+    },
+    "st-day1-2": {
+      "text": "w",
+      "updatedAt": "2026-12-03T01:34:52.352Z"
     }
   },
   "done": {
