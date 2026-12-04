@@ -1,7 +1,7 @@
 {
   "app": "my-english",
   "version": 1,
-  "updatedAt": "2026-12-04T01:22:19.730Z",
+  "updatedAt": "2026-12-04T01:22:26.976Z",
   "answers": {
     "day1-e1": {
       "text": "She reads books at the cafe every weekend to relieve stress",
@@ -100,8 +100,8 @@
       "updatedAt": "2026-12-04T01:22:11.031Z"
     },
     "st-day2-2": {
-      "text": "I'm gona",
-      "updatedAt": "2026-12-04T01:22:19.730Z"
+      "text": "I'm gona be twenty",
+      "updatedAt": "2026-12-04T01:22:26.976Z"
     }
   },
   "done": {
