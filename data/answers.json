@@ -1,7 +1,7 @@
 {
   "app": "my-english",
   "version": 1,
-  "updatedAt": "2026-12-04T01:23:21.587Z",
+  "updatedAt": "2026-12-04T01:23:35.060Z",
   "answers": {
     "day1-e1": {
       "text": "She reads books at the cafe every weekend to relieve stress",
@@ -106,6 +106,10 @@
     "st-day2-3": {
       "text": "you're not gonna be 20?",
       "updatedAt": "2026-12-04T01:22:49.383Z"
+    },
+    "st-day2-4": {
+      "text": "how old were you",
+      "updatedAt": "2026-12-04T01:23:35.060Z"
     }
   },
   "done": {
