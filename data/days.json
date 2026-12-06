@@ -1,6 +1,6 @@
 {
-  "version": 4,
-  "updatedAt": "2026-12-04",
+  "version": 5,
+  "updatedAt": "2026-12-07",
   "source": "매일 영어 학습 (문장확장 Unit 1~3 + 주아쌤 소리튜닝 Day 1~)",
   "days": [
     {
@@ -761,6 +761,119 @@
           ],
           "point": "`How old are you?`의 과거형이 `How old were you?`예요. '막 몇 살이었어?'처럼 지난 일을 물을 때 써요.",
           "answer": "How old were you?"
+        }
+      ]
+    },
+    {
+      "id": "day6",
+      "day": 6,
+      "unit": "소리튜닝 Day 3",
+      "date": "2026-12-07",
+      "videoUrl": "https://www.youtube.com/watch?v=RnyDwUBv2yM&list=PLJv1Fpdyo3rb1igDgMGZnSJUprVb9MtmU&index=5",
+      "videoTitle": "영어 소리튜닝 프로젝트 Day 3 (New Version)",
+      "videoDuration": "22:20",
+      "title": "소리튜닝 Day 3 · 한 호흡 리듬과 반자음 y · 스톱사운드",
+      "goal": "내용어만 강하게 뱉고 기능어는 한 덩어리로 흘리며, 반자음 y·스톱사운드·f 숨 빼기까지 실전 리듬으로 네 문장을 말한다.",
+      "exercises": [
+        {
+          "id": "st-day3-1",
+          "no": "문장 1",
+          "ko": "첫 남자친구를 사귀었을 때 내가 한 열다섯 살쯤이었어요.",
+          "hints": [
+            {
+              "label": "강세·호흡",
+              "text": "`fifteen`(뒤 `teen` 강세!) · `had` · `first` · `boyfriend`만 촛불 끄듯 뱉고, `I was about`은 기능어처럼 한 번에 흘려요."
+            },
+            {
+              "label": "발음(f)",
+              "text": "`fifteen`, `first`의 `f`는 입술을 깨물지 말고 윗니와 아랫입술 사이 틈으로 바람만 일정하게 새어 나가게 해요."
+            },
+            {
+              "label": "스톱사운드",
+              "text": "`had my`는 '해드 마이'로 터뜨리지 않고 혀끝을 입천장에 대고 잠깐 멈췄다 `my`로 넘겨요. `first boyfriend`도 `t`를 살짝 빼도 돼요."
+            },
+            {
+              "label": "문장 확장",
+              "text": "`I was [나이] when [과거 사건]` 틀로 `I was twelve when it happened.`처럼 응용할 수 있어요."
+            }
+          ],
+          "point": "`fifteen`은 뒤(`teen`)에 강세가 있어 `fifty`(앞 강세)와 구분돼요. 앞에 `about`을 붙이면 '한 ~쯤'이라는 어림 느낌이 살아나요.",
+          "answer": "I was about fifteen when I had my first boyfriend."
+        },
+        {
+          "id": "st-day3-2",
+          "no": "문장 2",
+          "ko": "진지한 사이였어?",
+          "hints": [
+            {
+              "label": "강세",
+              "text": "`serious` 하나만 강하게 뱉고, 앞의 `was it`은 힘을 빼서 '워짓'처럼 붙여서 가볍게 흘려요."
+            },
+            {
+              "label": "발음",
+              "text": "`serious`는 '시리어스'가 아니라 입술을 살짝 웃는 모양으로 뺀 채 힘을 빼고 내는 짧은 `이/에` 중간 소리로 시작해요."
+            },
+            {
+              "label": "스톱사운드",
+              "text": "`was it` 뒤 `t`는 입안에서 살짝 끊어 주고 `serious`로 넘어가요."
+            },
+            {
+              "label": "뉘앙스",
+              "text": "'진지한 연애/관계였어?'라고 가볍게 되물을 때 자주 쓰는 표현이에요."
+            }
+          ],
+          "point": "`Was it serious?`처럼 짧은 질문은 핵심 단어(`serious`) 하나만 살리고 앞의 `was it`은 작게 굴려야 원어민 리듬이 나와요.",
+          "answer": "Was it serious?"
+        },
+        {
+          "id": "st-day3-3",
+          "no": "문장 3",
+          "ko": "네, 한 1년 정도 같이 있었으니까요.",
+          "hints": [
+            {
+              "label": "반자음 y",
+              "text": "`yeah`, `year`의 `y`는 혀끝을 아래 앞니 안쪽에 대고 꾹 눌러 마찰을 만들어 줘야 소리가 뭉개지지 않아요."
+            },
+            {
+              "label": "강세·연음",
+              "text": "`together`의 `ge`와 `year`만 뱉고, `we were`는 '위워'로 힘 빼고 흘려요. `together`의 `t`는 모음 사이에서 약해져 `d`처럼 들릴 수도 있어요."
+            },
+            {
+              "label": "기능어",
+              "text": "`for a`는 '포 어'로 끊지 말고 슈아처럼 '퍼러'로 가볍게 붙여 `year`로 넘겨요."
+            },
+            {
+              "label": "표현",
+              "text": "`be together for + 기간` = '~ 동안 사귀다/함께 지내다'."
+            }
+          ],
+          "point": "`yeah`와 `year`처럼 `y`로 시작하는 말은 혀를 아래 앞니 뒤에 눌러 반자음 소리를 만들어야 훨씬 또렷하고 선명해져요.",
+          "answer": "Yeah, we were together for a year."
+        },
+        {
+          "id": "st-day3-4",
+          "no": "문장 4",
+          "ko": "아, 그렇구나. 그랬던 것 같네.",
+          "hints": [
+            {
+              "label": "이중모음",
+              "text": "`okay`는 '오케이'가 아니라 `o`를 '오우' 이중모음으로 시작하고 뒤 `kay`에 강세를 줘요."
+            },
+            {
+              "label": "강세·스톱사운드",
+              "text": "`guess`만 확실히 뱉고, `I`와 `it was`는 힘을 뺀 채 `it`의 `t`를 멈춰 살짝 끊어 주면 상대 귀에는 `guess`가 또렷하게 들려요."
+            },
+            {
+              "label": "표현",
+              "text": "상대 말을 받아 '아 그래, 그랬던 것 같네'라고 가볍게 맞장구칠 때 써요."
+            },
+            {
+              "label": "뉘앙스",
+              "text": "앞선 `Was it serious?`를 받아 `serious`를 반복하지 않고 `it was`로 깔끔하게 대답해요."
+            }
+          ],
+          "point": "`I guess it was.`는 `guess`에만 힘을 주고 나머지는 흘리는 게 핵심이에요. 앞 문장의 형용사(`serious`)를 생략하고 `it was`로 받아요.",
+          "answer": "Oh, okay, I guess it was."
         }
       ]
     }
