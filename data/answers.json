@@ -1,7 +1,7 @@
 {
   "app": "my-english",
   "version": 1,
-  "updatedAt": "2026-12-07T07:28:17.921Z",
+  "updatedAt": "2026-12-07T07:28:33.068Z",
   "answers": {
     "day1-e1": {
       "text": "She reads books at the cafe every weekend to relieve stress",
@@ -114,6 +114,10 @@
     "st-day3-1": {
       "text": "I was about 15, when I had my first boyfriend.",
       "updatedAt": "2026-12-07T07:28:17.921Z"
+    },
+    "st-day3-2": {
+      "text": "was it serious?",
+      "updatedAt": "2026-12-07T07:28:33.068Z"
     }
   },
   "done": {
