@@ -1,6 +1,6 @@
 {
-  "version": 5,
-  "updatedAt": "2026-12-07",
+  "version": 6,
+  "updatedAt": "2026-12-08",
   "source": "매일 영어 학습 (문장확장 Unit 1~3 + 주아쌤 소리튜닝 Day 1~)",
   "days": [
     {
@@ -874,6 +874,115 @@
           ],
           "point": "`I guess it was.`는 `guess`에만 힘을 주고 나머지는 흘리는 게 핵심이에요. 앞 문장의 형용사(`serious`)를 생략하고 `it was`로 받아요.",
           "answer": "Oh, okay, I guess it was."
+        }
+      ]
+    },
+    {
+      "id": "day7",
+      "day": 7,
+      "unit": "소리튜닝 Day 4",
+      "date": "2026-12-08",
+      "videoUrl": "https://www.youtube.com/watch?v=Vg5LrntMB5w&list=PLJv1Fpdyo3rb1igDgMGZnSJUprVb9MtmU&index=6",
+      "videoTitle": "영어 소리튜닝 프로젝트 Day 4 (New Version)",
+      "videoDuration": "20:02",
+      "title": "소리튜닝 Day 4 · mouth 동사 발음 · would(과거 습관) · couldn't help",
+      "goal": "'입 모양만 내다'라는 뜻의 동사 mouth를 명사와 구분해 내고, would로 과거의 반복 습관을, couldn't help로 '어쩔 수 없었다'를 실전 리듬으로 말한다.",
+      "exercises": [
+        {
+          "id": "st-day4-1",
+          "no": "문장 1",
+          "ko": "(네가) 댄 대사를 입 모양으로 따라 하고 있잖아.",
+          "hints": [
+            {
+              "label": "강세·리듬",
+              "text": "`You're mouthing`은 '바나나'처럼 한 덩어리 리듬으로 굴리고, `Dan's`와 `lines`만 촛불 끄듯 터뜨려요."
+            },
+            {
+              "label": "발음(동사 mouth)",
+              "text": "명사 mouth(입)와 스펠링은 같지만 동사로 쓰면 '입 모양만 내다'라는 뜻이에요. 끝 `th`는 '스'가 아니라 목을 울리는 유성음(/ð/)으로, 혀끝을 윗니 사이로 살짝 내밀어요."
+            },
+            {
+              "label": "아포스트로피",
+              "text": "`you're`의 돼지꼬리(')는 `you are`의 줄임을 알려 주는 표시예요. 그래서 뒤에 `~ing`가 오는 동사 자리가 되고, 소유격 `your`와 소리가 같아도 문장이 전혀 달라져요."
+            },
+            {
+              "label": "복수 s",
+              "text": "`Dan's`의 `s`는 앞 `n`이 유성음이라 /z/로 울리고, `lines`의 `s`도 /z/예요."
+            }
+          ],
+          "point": "`mouth`는 명사(입)와 동사(입 모양만 내다)의 소리가 다르지 않고 문장 속 역할로 뜻이 갈려요. 동사일 때 `th`를 목울림으로 내야 '어색한 마우스'가 아니라 원어민 소리가 돼요.",
+          "answer": "You're mouthing Dan's lines."
+        },
+        {
+          "id": "st-day4-2",
+          "no": "문장 2",
+          "ko": "(그때는) 댄 대사를 입 모양으로 따라 하곤 했어요.",
+          "hints": [
+            {
+              "label": "would의 뜻",
+              "text": "여기 `would`는 '~할 것이다'가 아니라 **과거에 반복해서 하던 일**을 말해요. '~하곤 했다'로 옮기면 딱 맞아요."
+            },
+            {
+              "label": "발음(축약)",
+              "text": "`I would`는 '아이 우드'로 또박또박 말해도 되고, 회화에서는 `I'd`('아이드')로 줄여도 돼요. `would`의 `d`는 세게 터뜨리지 않아요."
+            },
+            {
+              "label": "리듬",
+              "text": "`I would`는 기능어처럼 힘을 빼고, `mouth`·`Dan's`·`lines`를 터뜨려요. `mouth`의 '아우'는 입이 '아→우'로 변해야 해요."
+            }
+          ],
+          "point": "`I would + 동사`는 '한 번 한 일'이 아니라 '여러 번 반복한 일'이라는 점이 과거형과 달라요. 영상에서 주아쌤이 꼭 짚은 구분이에요.",
+          "answer": "I would mouth Dan's lines."
+        },
+        {
+          "id": "st-day4-3",
+          "no": "문장 3",
+          "ko": "어쩔 수가 없었어요.",
+          "hints": [
+            {
+              "label": "연음·스톱사운드",
+              "text": "`couldn't help`는 '쿠든트 헬프'로 끊지 않고, `t`에서 혀끝을 잠깐 멈췄다 바로 `h`로 넘겨 '쿠든헬프'처럼 붙여요."
+            },
+            {
+              "label": "강세",
+              "text": "`myself`의 `self`에 강세를 줘요. `I couldn't`는 기능어처럼 빠르게 흘려요."
+            },
+            {
+              "label": "뉘앙스",
+              "text": "`can't/couldn't help myself`는 '내가 어쩔 수 없다·본능이라 참을 수 없다'는 뜻이에요. `It`만 쓰면 '상황이 어쩔 수 없었다'로 가벼워져요."
+            },
+            {
+              "label": "과거형",
+              "text": "지금 습관이면 `I can't help it`, 지난 일이면 `I couldn't help it`으로 시제만 바꿔요."
+            }
+          ],
+          "point": "`help`는 '돕다'가 아니라 '참다·막다'로도 쓰여요. 그래서 `can't help`가 '어쩔 수 없다'가 되고, 사람이 이미 하는 행동을 입에 올릴 때 입에 붙는 표현이에요.",
+          "answer": "I couldn't help myself."
+        },
+        {
+          "id": "st-day4-4",
+          "no": "문장 4",
+          "ko": "웃으시지만, 이거 사실 저한테는 꽤 트라우마예요.",
+          "hints": [
+            {
+              "label": "강세",
+              "text": "`actually`는 기능어처럼 '액추얼리'로 빠르게 흘리고, `quite`와 `traumatic`을 터뜨려요."
+            },
+            {
+              "label": "발음(quite)",
+              "text": "`quite`는 '콰이트'로, `qui`의 '아우' 이중모음에서 입모양이 '아→우'로 확실히 변해야 해요."
+            },
+            {
+              "label": "발음(traumatic)",
+              "text": "강세는 뒤쪽 `ma`에 두고 '트러매틱'처럼 짧게, 끝 `t`는 약하게 끊어요."
+            },
+            {
+              "label": "뉘앙스",
+              "text": "`quite`는 '꽤·상당히'로 강조를 살짝 누그러뜨리면서 세게 만드는 부사예요."
+            }
+          ],
+          "point": "`actually`는 문장 안에서 거의 소리를 먹고 들어가요. 강한 단어(`quite`, `traumatic`)만 남겨도 같은 뜻이 그대로 전달돼요.",
+          "answer": "You laugh; this is actually quite traumatic for me."
         }
       ]
     }
