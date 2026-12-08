@@ -1,6 +1,6 @@
 {
-  "version": 6,
-  "updatedAt": "2026-12-08",
+  "version": 7,
+  "updatedAt": "2026-12-09",
   "source": "매일 영어 학습 (문장확장 Unit 1~3 + 주아쌤 소리튜닝 Day 1~)",
   "days": [
     {
@@ -983,6 +983,124 @@
           ],
           "point": "`actually`는 문장 안에서 거의 소리를 먹고 들어가요. 강한 단어(`quite`, `traumatic`)만 남겨도 같은 뜻이 그대로 전달돼요.",
           "answer": "You laugh; this is actually quite traumatic for me."
+        }
+      ]
+    },
+    {
+      "id": "day8",
+      "day": 8,
+      "unit": "소리튜닝 Day 5",
+      "date": "2026-12-09",
+      "videoUrl": "https://www.youtube.com/watch?v=ZTSQ8nwveJ8&list=PLJv1Fpdyo3rb1igDgMGZnSJUprVb9MtmU&index=7",
+      "videoTitle": "영어 소리튜닝 프로젝트 Day 5 (New Version)",
+      "videoDuration": "23:17",
+      "title": "소리튜닝 Day 5 · 한 호흡 묶기와 s+sh 연음 · 부가의문문 리듬",
+      "goal": "짧은 문장을 한 호흡으로 굴리고, 코 비음 m과 s+sh 연음(this show), 부가의문문(do you?)의 강세 리듬을 살려 다섯 문장을 말한다.",
+      "exercises": [
+        {
+          "id": "st-day5-1",
+          "no": "문장 1",
+          "ko": "괜찮아, 친구?",
+          "hints": [
+            {
+              "label": "호흡·리듬",
+              "text": "세 단어지만 끊지 말고 복식으로 숨을 마신 뒤 마치 한 단어처럼 한 호흡으로 훅 지나가요."
+            },
+            {
+              "label": "발음(okay)",
+              "text": "`o`가 아니라 `a` 이중모음('오우케이')이에요. 뒤쪽 `kay`에 강세를 두고 끝까지 '에이' 소리를 살려 주세요."
+            },
+            {
+              "label": "발음(pal)",
+              "text": "'친구'라는 뜻의 `pal`은 스마일한 상태에서 뒤턱을 떨어뜨리는 애(/æ/) 소리로 발음해요."
+            }
+          ],
+          "point": "쉼표가 보여도 꼭 쉴 필요 없어요. `You`는 힘을 빼고, `okay`의 `kay`와 `pal`만 리듬에 맞춰 살리면 원어민처럼 한 덩어리로 들려요.",
+          "answer": "You okay, pal?"
+        },
+        {
+          "id": "st-day5-2",
+          "no": "문장 2",
+          "ko": "무슨 일이야? 왜 그래?",
+          "hints": [
+            {
+              "label": "자음 쏘기",
+              "text": "첫 단어 `w`는 모음('와')이 아니라 자음 입모양에서 쏘아 내고, `ts`와 `th`를 끊지 말고 '와츠더'처럼 붙여서 넘겨요."
+            },
+            {
+              "label": "비음 m",
+              "text": "`matter`의 `m`은 입술을 다물었을 때 코의 진동을 느끼며 코로 내는 비음(/m/)이에요. 모음은 뒤턱을 여는 `/æ/`예요."
+            },
+            {
+              "label": "리듬·강약",
+              "text": "중요한 두 단어를 똑같은 힘으로 뱉으면 로봇처럼 들려요. 뒤쪽 단어(`matter`)에 조금 더 힘을 실어 리듬감을 주세요."
+            }
+          ],
+          "point": "`matter`의 `tt`는 모음 사이에서 부드럽게 굴러가는 소리('매러')로 내도 자연스러워요. 두 핵심 단어 중 한쪽에 무게를 더 싣는 것이 핵심이에요.",
+          "answer": "What's the matter?"
+        },
+        {
+          "id": "st-day5-3",
+          "no": "문장 3",
+          "ko": "너 이 쇼 싫지, 그치?",
+          "hints": [
+            {
+              "label": "한 호흡·부가의문문",
+              "text": "앞 문장과 쉼표 뒤 부가의문문(`do you?`)을 끊지 않고 한 호흡으로 쭉 연결해요. 이미 확신하면서 되물을 때 쓰는 말투예요."
+            },
+            {
+              "label": "발음(s+sh 연음)",
+              "text": "`this`의 `s`와 `show`의 `sh`는 같은 새는 소리라 앞의 `s`를 살짝 죽여서 '디쇼'처럼 자연스럽게 합쳐요. `show`는 끝까지 '오우' 이중모음으로!"
+            },
+            {
+              "label": "스톱사운드",
+              "text": "`don't`의 `d`는 혀끝으로 윗니 뒤를 눌러 터뜨리고, 끝 `t`는 스톱사운드로 살짝 끊은 뒤 `like`를 강하게 뱉어요."
+            }
+          ],
+          "point": "자음으로 끝날 때 한국어처럼 뒤에 '으'를 붙이면 음절이 달라져요. 특히 `this show`나 `this city`처럼 같은 계열 자음이 만나면 앞소리를 살짝 흘려주는 게 자연스러워요.",
+          "answer": "You don't like this show, do you?"
+        },
+        {
+          "id": "st-day5-4",
+          "no": "문장 4",
+          "ko": "응, 넌 엄마가 아니잖아.",
+          "hints": [
+            {
+              "label": "반자음 y",
+              "text": "`Yeah`의 `y`는 혀끝을 아래 앞니 안쪽에 꾹 눌러서 소리 내요."
+            },
+            {
+              "label": "축약·한 음절",
+              "text": "`you're`를 '유 아'로 풀지 말고 소유격 `your`처럼 한 음절로 굴리고, `not`의 `t`는 스톱사운드로 살짝 끊어 주세요."
+            },
+            {
+              "label": "모음 길이",
+              "text": "`mommy`의 `o`(/ɑː/)는 짧게 '마미' 하지 말고, 소리가 길고 살짝 굴절되도록 깊게('마아미') 내야 리듬이 살아요."
+            }
+          ],
+          "point": "`Yeah`와 `you're`는 가볍게 흘리고 `not`과 `mommy`에 리듬을 실어 위로하듯 말해 보세요.",
+          "answer": "Yeah, you're not a mommy."
+        },
+        {
+          "id": "st-day5-5",
+          "no": "문장 5",
+          "ko": "어머, 지금 엄마랑 같이 있고 싶구나.",
+          "hints": [
+            {
+              "label": "기능어 흘리기",
+              "text": "감탄사 `Aw` 뒤 `she wants to be with her` 구간은 `wants`만 터뜨리고 나머지 기능어는 힘 빼고 한 호흡에 흘려보내요."
+            },
+            {
+              "label": "내용어 강세",
+              "text": "`mommy`와 `right now`를 또렷하게 터뜨려요."
+            },
+            {
+              "label": "스톱사운드",
+              "text": "`right now`에서 `t`를 '트' 하고 터뜨리지 않고 잠깐 멈췄다 `n`으로 넘겨요. 두 단어 중 한쪽에 더 힘을 실으면 자연스럽게 이어져요."
+            }
+          ],
+          "point": "긴 기능어 덩어리는 `wants` → `wants to` → `wants to be` → `wants to be with her`처럼 한 단어씩 늘려가며 한 호흡에 붙이는 연습이 좋아요.",
+          "answer": "Aw, she wants to be with her mommy right now."
         }
       ]
     }
