@@ -1,7 +1,7 @@
 {
   "app": "my-english",
   "version": 1,
-  "updatedAt": "2026-12-08T06:39:08.026Z",
+  "updatedAt": "2026-12-08T06:39:11.846Z",
   "answers": {
     "day1-e1": {
       "text": "She reads books at the cafe every weekend to relieve stress",
@@ -124,8 +124,8 @@
       "updatedAt": "2026-12-07T07:29:06.491Z"
     },
     "st-day4-1": {
-      "text": "you're mouthing Dan's ",
-      "updatedAt": "2026-12-08T06:39:08.026Z"
+      "text": "you're mouthing Dan's lines",
+      "updatedAt": "2026-12-08T06:39:11.846Z"
     }
   },
   "done": {
