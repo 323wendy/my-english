@@ -1,7 +1,7 @@
 {
   "app": "my-english",
   "version": 1,
-  "updatedAt": "2026-12-08T06:39:11.846Z",
+  "updatedAt": "2026-12-08T06:40:49.546Z",
   "answers": {
     "day1-e1": {
       "text": "She reads books at the cafe every weekend to relieve stress",
@@ -126,6 +126,10 @@
     "st-day4-1": {
       "text": "you're mouthing Dan's lines",
       "updatedAt": "2026-12-08T06:39:11.846Z"
+    },
+    "st-day4-3": {
+      "text": "I can't help my self",
+      "updatedAt": "2026-12-08T06:40:49.546Z"
     }
   },
   "done": {
