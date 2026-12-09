@@ -1,6 +1,6 @@
 {
-  "version": 7,
-  "updatedAt": "2026-12-09",
+  "version": 8,
+  "updatedAt": "2026-12-10",
   "source": "매일 영어 학습 (문장확장 Unit 1~3 + 주아쌤 소리튜닝 Day 1~)",
   "days": [
     {
@@ -1101,6 +1101,120 @@
           ],
           "point": "긴 기능어 덩어리는 `wants` → `wants to` → `wants to be` → `wants to be with her`처럼 한 단어씩 늘려가며 한 호흡에 붙이는 연습이 좋아요.",
           "answer": "Aw, she wants to be with her mommy right now."
+        }
+      ]
+    },
+    {
+      "id": "day9",
+      "day": 9,
+      "unit": "소리튜닝 Day 6",
+      "date": "2026-12-10",
+      "videoUrl": "https://www.youtube.com/watch?v=hZ9KwVXV7iw&list=PLJv1Fpdyo3rb1igDgMGZnSJUprVb9MtmU&index=9",
+      "videoTitle": "영어 소리튜닝 프로젝트 Day 6 (New Version)",
+      "videoDuration": "25:01",
+      "title": "소리튜닝 Day 6 · nstr 겹자음(concentrate) · r 연음(here with) · my day is made",
+      "goal": "자음이 세 개 겹친 concentrate를 끊지 않고 한 덩어리로 굴리고, here with·day is처럼 자음과 모음이 만나는 자리를 붙여 흘리며, 관용 표현 my day is made까지 다섯 문장을 원어민 리듬으로 말한다.",
+      "exercises": [
+        {
+          "id": "st-day6-1",
+          "no": "문장 1",
+          "ko": "너무 웃겨서 죽겠어.",
+          "hints": [
+            {
+              "label": "모음",
+              "text": "`dying`은 두 음절이에요. `y`는 한국어 '이'가 아니라 '아이'에서 '이'로 미끄러지는 이중모음이라 입이 크게 벌어졌다가 좁아져요."
+            },
+            {
+              "label": "비음 m",
+              "text": "`I'm`의 `m`은 입술을 붙이고 코로 울려서 '아임' 끝을 닫아 주세요. 그래야 뒤 `dying`과 붙지 않아요."
+            }
+          ],
+          "point": "아주 짧은 감탄 문장이에요. `I'm`은 힘을 빼고 `DY`에 강세를 두고 `-ing`은 흘려서, 세 단어가 아니라 한 덩어리처럼 들리게 해요.",
+          "answer": "I'm dying."
+        },
+        {
+          "id": "st-day6-2",
+          "no": "문장 2",
+          "ko": "네가 무슨 말을 하는지 도저히 집중할 수가 없어.",
+          "hints": [
+            {
+              "label": "겹자음 덩어리",
+              "text": "`concentrate`는 '컨-센-트레이트'로 끊지 말고 첫 음절에 강세를 두고 `nstr`을 한 번에 굴려요('칸슨트레이트')."
+            },
+            {
+              "label": "연음(can't even)",
+              "text": "`can't even`은 `t`가 뒤 모음으로 넘어가 '캐너븐'처럼 붙어요. `even`의 첫 `e`를 세게 내지 않아요."
+            },
+            {
+              "label": "연음(what you're)",
+              "text": "`what you're`는 `t`와 `y`가 만나 '와츄어'처럼 들려요. `saying`의 `ay`는 '에이'로 끝까지 살려요."
+            }
+          ],
+          "point": "이 문장은 `concentrate` 하나가 전부예요. 자음 세 개가 겹친 자리에서 끊으면 '컨.센.트레이트'가 되고, 붙여 굴리면 원어민처럼 들려요. 강세는 `CON`, 나머지 `-centrate on what you're saying`은 기능어처럼 흘려요.",
+          "answer": "I can't even concentrate on what you're saying."
+        },
+        {
+          "id": "st-day6-3",
+          "no": "문장 3",
+          "ko": "나 버즈피드랑 같이 있어요.",
+          "hints": [
+            {
+              "label": "r 연음",
+              "text": "`here`의 끝 `r`은 혀가 어디에도 닿지 않는 부드러운 소리예요. 뒤 `with`가 오면 그 `r`이 넘어가 '히어위드'로 붙어요."
+            },
+            {
+              "label": "th",
+              "text": "`with`의 `th`는 혀끝을 윗니 아래로 살짝 내밀어 바람을 통과시켜요. '위스'가 아니라 '위드(θ)'예요."
+            },
+            {
+              "label": "강세",
+              "text": "`Buzzfeed`은 첫 음절 `BUZZ`에 강세를 두고 `feed`는 낮게 붙여요."
+            }
+          ],
+          "point": "`I'm here with` 세 단어는 한 호흡으로 흘리고, 회사 이름 `Buzzfeed`만 또렷하게 올려 주면 문장이 살아요.",
+          "answer": "I'm here with Buzzfeed."
+        },
+        {
+          "id": "st-day6-4",
+          "no": "문장 4",
+          "ko": "나 지금 작고 귀여운 새끼 고양이들이랑 놀고 있어요.",
+          "hints": [
+            {
+              "label": "한 음절 처리",
+              "text": "`playing`은 '플레이-잉'으로 끊지 말고 '플레잉'처럼 한 덩어리로 굴려요."
+            },
+            {
+              "label": "t 발음(tiny)",
+              "text": "`tiny`의 첫 `t`는 숨을 확 내보내는 강한 `t`. 강세는 첫 음절 `TI`에 있어요."
+            },
+            {
+              "label": "flap t·복수 s",
+              "text": "`kittens`의 `tt`는 모음 사이에서 부드럽게 굴러가는 소리('키른'), 끝 `s`는 앞이 울리는 소리라 /z/로 내요."
+            }
+          ],
+          "point": "내용어 `tiny`·`cute`·`kittens`만 톡톡 튀기고 `I'm playing with`는 힘을 빼서 흘려요. '타이니 큐트 키튼즈' 리듬이 남아야 해요.",
+          "answer": "I'm playing with tiny cute kittens."
+        },
+        {
+          "id": "st-day6-5",
+          "no": "문장 5",
+          "ko": "오늘 하루는 이걸로 완벽해요.(더 바랄 게 없어요)",
+          "hints": [
+            {
+              "label": "연음(day is)",
+              "text": "`day is`는 '데이 이즈'가 아니라 '데이리즈'로 붙여요. `day` 끝의 '이'가 다음 `is`로 넘어가요."
+            },
+            {
+              "label": "끝소리",
+              "text": "`made`의 마지막 `d`는 세게 터뜨리지 말고 혀를 붙였다 살짝 떼며 끝내요."
+            },
+            {
+              "label": "리듬",
+              "text": "`my`는 낮게, `DAY`와 `MADE`를 올려서 두 번 튕기면 '완벽하다'는 느낌이 살아요."
+            }
+          ],
+          "point": "`my day is made`는 '오늘 하루 이미 성공했다, 더 바랄 게 없다'는 관용 표현이에요. 글자 그대로 '만들어졌다'가 아니에요. 내용어 두 개(`day`·`made`)만 세게, 나머지는 붙여서 흘려요.",
+          "answer": "My day is made."
         }
       ]
     }
