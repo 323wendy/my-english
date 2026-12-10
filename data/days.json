@@ -1,6 +1,6 @@
 {
-  "version": 8,
-  "updatedAt": "2026-12-10",
+  "version": 9,
+  "updatedAt": "2026-12-11",
   "source": "매일 영어 학습 (문장확장 Unit 1~3 + 주아쌤 소리튜닝 Day 1~)",
   "days": [
     {
@@ -1215,6 +1215,112 @@
           ],
           "point": "`my day is made`는 '오늘 하루 이미 성공했다, 더 바랄 게 없다'는 관용 표현이에요. 글자 그대로 '만들어졌다'가 아니에요. 내용어 두 개(`day`·`made`)만 세게, 나머지는 붙여서 흘려요.",
           "answer": "My day is made."
+        }
+      ]
+    },
+    {
+      "id": "day10",
+      "day": 10,
+      "unit": "소리튜닝 Day 7",
+      "date": "2026-12-11",
+      "videoUrl": "https://www.youtube.com/watch?v=fLnc8rNfNyc&list=PLJv1Fpdyo3rb1igDgMGZnSJUprVb9MtmU&index=9",
+      "videoTitle": "영어 소리튜닝 프로젝트 Day 7 (New Version)",
+      "videoDuration": "21:10",
+      "title": "소리튜닝 Day 7 · do와 be 구별 · I'm gonna 축약 · bad idea 연음",
+      "goal": "'do'와 'be'가 소리만으로는 헷갈리는 자리를 문맥으로 판단하고, I'm gonna·This is a·bad idea를 붙여 흘리며 다섯 문장을 원어민 리듬으로 말한다.",
+      "exercises": [
+        {
+          "id": "st-day7-1",
+          "no": "문장 1",
+          "ko": "나 이걸로 끔찍한 짓을 엄청 많이 할 거야.",
+          "hints": [
+            {
+              "label": "do vs be",
+              "text": "소리만 들으면 `be`처럼 들리는데, 뒤에 `so many terrible things`(명사)가 오니까 동사 `do`가 맞아요. 뜻으로 판단하세요."
+            },
+            {
+              "label": "모음",
+              "text": "`do`는 '두'로 짧게 끊지 말고 '우' 소리를 한 번 더 굴려요('두우'). 끝까지 입술을 둥글게 오므린 채로 내요."
+            },
+            {
+              "label": "축약",
+              "text": "`I'm gonna`는 '암거나'처럼 `m`만 남기고 뭉개요. `gonna`의 `o`는 '거'로 짧게."
+            },
+            {
+              "label": "연음(with this)",
+              "text": "`with this`는 `th`가 두 번 겹쳐 '위디스'처럼 붙어요. 사이에 '으'를 넣지 마세요."
+            }
+          ],
+          "point": "이 문장은 `do` 하나가 전부예요. `I'm gonna`와 `with this`는 힘을 빼고 흘리며, `DO`와 `TERRIBLE` 두 군데에만 무게를 실어요. `so many`는 '쏘매니'로 붙여서 낮게 깔아 줍니다.",
+          "answer": "I'm gonna do so many terrible things with this."
+        },
+        {
+          "id": "st-day7-2",
+          "no": "문장 2",
+          "ko": "어쩔 수 없어.",
+          "hints": [
+            {
+              "label": "끝소리(can't)",
+              "text": "`can't`의 `t`는 터뜨리지 말고 혀끝을 붙였다가 살짝 떼며 끊어요."
+            },
+            {
+              "label": "연음(help it)",
+              "text": "`help it`은 '헬핏'처럼 `p`와 `i`를 붙여요. `help`에 무게를 싣고 `it`은 낮게 붙여요."
+            }
+          ],
+          "point": "짧은 문장일수록 리듬이 전부예요. `I can't`는 흘리고 `HELP`만 올려 주세요. `help oneself`가 '참다'라서 `can't help it`은 '참을 수가 없다, 어쩔 수 없다'는 뜻이에요.",
+          "answer": "I can't help it."
+        },
+        {
+          "id": "st-day7-3",
+          "no": "문장 3",
+          "ko": "이거 나쁜 생각인데.",
+          "hints": [
+            {
+              "label": "한 덩어리(This is a)",
+              "text": "`This is a`를 세 단어로 끊지 말고 '디시저'처럼 한 덩어리로 붙여요. `is`와 `a`는 거의 안 들려요."
+            },
+            {
+              "label": "연음(bad idea)",
+              "text": "`bad idea`는 `d`가 뒤 모음으로 넘어가 '배다이디어'처럼 들려요. `d` 자리에서 혀가 한 번 튕기는 소리가 나요."
+            }
+          ],
+          "point": "`This is a`는 힘을 완전히 빼고 흘리고, `bad`와 `idea` 두 단어만 살려요. 그래서 문장 전체가 '디시저배다이디어' 한 단어처럼 들려야 해요.",
+          "answer": "This is a bad idea."
+        },
+        {
+          "id": "st-day7-4",
+          "no": "문장 4",
+          "ko": "아마 이건 좋은 생각이 아닌 것 같아.",
+          "hints": [
+            {
+              "label": "모음(maybe)",
+              "text": "`maybe`의 첫 음절 `may`는 '메'가 아니라 '메이'로 끝까지 살려요. 두 번째 음절 `be`는 낮게 붙여요."
+            },
+            {
+              "label": "한 호흡",
+              "text": "`Maybe this is a bad idea`가 전부 붙어서 '메이비디시저배다이디어' 한 덩어리로 들려요. 중간에 쉬지 마세요."
+            }
+          ],
+          "point": "다섯 문장 중 가장 길지만 한 호흡이에요. `maybe`에서 공기를 아껴 쓰기 시작해 끝까지 이어 가고, `bad`에만 살짝 무게를 실으면 됩니다.",
+          "answer": "Maybe this is a bad idea."
+        },
+        {
+          "id": "st-day7-5",
+          "no": "문장 5",
+          "ko": "이건 정말 최악의 생각이야.",
+          "hints": [
+            {
+              "label": "형용사 바꾸기",
+              "text": "`bad` 자리에 `terrible`을 넣은 확장 문장이에요. `terrible`은 첫 음절 `TE`에 강세를 두고 `-rible`은 낮게 흘려요."
+            },
+            {
+              "label": "앞부분 붙이기",
+              "text": "`This is a`는 문장 3과 똑같이 '디시저'로 붙여요. `a`를 따로 내지 않아요."
+            }
+          ],
+          "point": "`bad idea`보다 훨씬 센 표현이에요. 같은 틀로 형용사·시제만 바꿔 `It's a good idea`, `That was a bad idea`처럼 늘려 말해 보세요.",
+          "answer": "This is a terrible idea."
         }
       ]
     }
