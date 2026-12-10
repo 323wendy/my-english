@@ -1,7 +1,7 @@
 {
   "app": "my-english",
   "version": 1,
-  "updatedAt": "2026-12-10T06:18:54.455Z",
+  "updatedAt": "2026-12-10T06:19:04.328Z",
   "answers": {
     "day1-e1": {
       "text": "She reads books at the cafe every weekend to relieve stress",
@@ -160,6 +160,10 @@
     "day7": {
       "done": true,
       "updatedAt": "2026-12-08T06:41:07.018Z"
+    },
+    "day8": {
+      "done": true,
+      "updatedAt": "2026-12-10T06:19:04.328Z"
     }
   },
   "stickers": {
@@ -190,6 +194,10 @@
     "day7": {
       "sticker": "🐣",
       "updatedAt": "2026-12-08T06:42:05.465Z"
+    },
+    "day8": {
+      "sticker": "🐣",
+      "updatedAt": "2026-12-10T06:19:04.328Z"
     }
   },
   "reviewMarks": {
